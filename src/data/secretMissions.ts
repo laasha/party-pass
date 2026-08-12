@@ -1,0 +1,33 @@
+export interface SecretMission {
+  id: string;
+  missionText: string;
+  difficulty: 'EASY' | 'MEDIUM' | 'SPICY';
+}
+
+export const SECRET_MISSIONS: SecretMission[] = [
+  { id: 'sm-1', missionText: 'წვეულების განმავლობაში 3-ჯერ წარმოთქვი პათეტიკური სადღეგრძელო ისე, რომ არავინ ეჭვობდეს.', difficulty: 'EASY' },
+  { id: 'sm-2', missionText: 'დაარწმუნე 2 მოთამაშე, რომ შენი ბავშვობის ოცნება იყო დელფინებთან ერთად ცურვა.', difficulty: 'EASY' },
+  { id: 'sm-3', missionText: 'ყოველი 10 წუთის განმავლობაში 1-ხელ გააკეთე ხმამაღალი აპლოდისმენტები ვისიმე ნათქვამზე.', difficulty: 'MEDIUM' },
+  { id: 'sm-4', missionText: 'დაითანხმე ვინმე, რომ შენთან ერთად გადაიღოს 3 სხვადასხვა სელფი.', difficulty: 'EASY' },
+  { id: 'sm-5', missionText: 'შეუმჩნევლად ჩაუდე 1 ნივთი მარჯვნივ მჯდომი მოთამაშის ჯიბეში ან ჩანთაში.', difficulty: 'SPICY' },
+  { id: 'sm-6', missionText: 'საუბარში გამოიყენე სიტყვა "პინგვინი" მინიმუმ 4-ჯერ სერიოზული კონტექსტით.', difficulty: 'MEDIUM' },
+  { id: 'sm-7', missionText: 'დაარწმუნე ვინმე, რომ შენს ახლობელს ჰყავს შინაური ენოტი.', difficulty: 'MEDIUM' },
+  { id: 'sm-8', missionText: 'გააკეთე კომპლიმენტი ყველა მოთამაშის ფეხსაცმელზე.', difficulty: 'EASY' },
+  { id: 'sm-9', missionText: 'თქვი, რომ კერძში მარილი აკლია მინიმუმ 3 სხვადასხვა დროს.', difficulty: 'EASY' },
+  { id: 'sm-10', missionText: 'მოაწყე ისე, რომ ვინმემ შენგან დამოუკიდებლად შემოგთავაზოს ჭიქის შევსება.', difficulty: 'MEDIUM' },
+  { id: 'sm-11', missionText: 'ყოველ ჯერზე, როდესაც ვინმე გაიცინებს, შენც ოდნავ დრამატულად გაიცინე.', difficulty: 'MEDIUM' },
+  { id: 'sm-12', missionText: 'შეაპარე საუბარში ფრაზა "როგორც ჩემი ბებია იტყოდა..." 3-ჯერ.', difficulty: 'EASY' },
+  { id: 'sm-13', missionText: 'დაითანხმე მარცხნივ მჯდომი, რომ შენთან ერთად ჩაეხუტოს სხვა მოთამაშეს.', difficulty: 'SPICY' },
+  { id: 'sm-14', missionText: 'ისე მოიქეცი, თითქოს შენი ტელეფონის ეკრანზე რაღაც ძალზე შოკისმომგვრელი ნახე.', difficulty: 'SPICY' },
+  { id: 'sm-15', missionText: 'საუბრისას გამოიყენე ფრაზა "ჩემი ინტუიცია მეუბნება..." 4-ჯერ.', difficulty: 'EASY' },
+  { id: 'sm-16', missionText: 'დაარწმუნე ვინმე, რომ გაქვს ზებუნებრივი უნარი: გამოიცნო ადამიანი დაბადების თვის მიხედვით.', difficulty: 'MEDIUM' },
+  { id: 'sm-17', missionText: 'ყოველ 5 წუთში ერთხელ ღრმად ამოიოხრე და თქვი "эх, ცხოვრება..."', difficulty: 'EASY' },
+  { id: 'sm-18', missionText: 'დაარწმუნე მინიმუმ 2 მოთამაშე, რომ ცნობილი ვარსკვლავის შორეული ნათესავი ხარ.', difficulty: 'MEDIUM' },
+  { id: 'sm-19', missionText: 'გააკეთე ისე, რომ ვინმემ თავისი ნებით მოგაწოდოს წყალი ან სასმელი.', difficulty: 'EASY' },
+  { id: 'sm-20', missionText: 'ყოველ ჯერზე, როდესაც ვინმე იტყვის სიტყვა "კი"-ს, თქვი "დარწმუნებული ხარ?"', difficulty: 'MEDIUM' },
+  { id: 'sm-21', missionText: 'დაითანხმე ვინმე, რომ გაცვალოთ ტელეფონის ქეისები ან საათი 10 წუთით.', difficulty: 'SPICY' },
+  { id: 'sm-22', missionText: 'გააპარე საუბარში 3 ტყუილი ისე, რომ არავინ ეჭვქვეშ არ დააყენოს.', difficulty: 'SPICY' },
+  { id: 'sm-23', missionText: 'თქვი "ბრწყინვალე იდეაა!" მინიმუმ 3 სრულიად ჩვეულებრივ ფრაზაზე.', difficulty: 'EASY' },
+  { id: 'sm-24', missionText: 'მოაწყე ისე, რომ მინიმუმ 3 მოთამაშემ ერთდროულად დალიოს სადღეგრძელო შენი ინიციატივით.', difficulty: 'MEDIUM' }
+];
+

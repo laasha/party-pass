@@ -1,0 +1,71 @@
+import React, { useEffect, useState } from 'react';
+import { Crown, X } from 'lucide-react';
+import { useSettingsStore } from '../store/useSettingsStore';
+
+interface AdBannerProps {
+  onOpenPro: () => void;
+}
+
+export const AdBanner: React.FC<AdBannerProps> = ({ onOpenPro }) => {
+  const { isProUser } = useSettingsStore();
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    if (!isProUser && !dismissed) {
+      try {
+        ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
+      } catch (e) {
+        console.log('[AdSense] Ad push init:', e);
+      }
+    }
+  }, [isProUser, dismissed]);
+
+  // PRO users get 100% AD-FREE experience!
+  if (isProUser || dismissed) return null;
+
+  return (
+    <div className="w-full max-w-4xl mx-auto px-4 mb-4">
+      <div className="bg-gradient-to-r from-slate-900 via-purple-950/40 to-slate-900 border border-amber-500/30 rounded-2xl p-3.5 text-white flex items-center justify-between gap-3 shadow-lg relative overflow-hidden">
+        
+        {/* Google AdSense Unit Container */}
+        <div className="flex-1 overflow-hidden min-h-[50px] flex items-center">
+          <div className="flex items-center gap-3">
+            <div className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-[10px] font-black text-amber-300 uppercase tracking-wider shrink-0">
+              რეკლამა
+            </div>
+            <ins
+              className="adsbygoogle block w-full text-xs font-semibold text-slate-200"
+              style={{ display: 'block', minHeight: '50px' }}
+              data-ad-client="ca-pub-9999999999999999"
+              data-ad-slot="1234567890"
+              data-ad-format="auto"
+              data-full-width-responsive="true"
+            >
+              🎉 წვეულების სასმელები და სნექები 15 წუთში! შეკვეთა პირდაპირ სუფრასთან 🍷
+            </ins>
+          </div>
+        </div>
+
+        {/* Action: Upgrade to PRO to Remove Ads */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={onOpenPro}
+            className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-slate-950 font-black text-[11px] flex items-center gap-1 transition active:scale-95 cursor-pointer shadow-md"
+          >
+            <Crown className="w-3.5 h-3.5 fill-current" />
+            <span>გათიშე PRO-თი 💎</span>
+          </button>
+
+          <button
+            onClick={() => setDismissed(true)}
+            className="p-1 text-slate-500 hover:text-slate-300 rounded-lg hover:bg-slate-800 transition"
+            title="დახურვა"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
+};

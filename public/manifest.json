@@ -1,0 +1,18 @@
+{
+  "short_name": "SUFRA",
+  "name": "SUFRA (სუფრა) — ქართული წვეულების თამაშები 🍷",
+  "description": "SUFRA — იმპოსტერი, ალიასი, ქამელეონი, სიმართლე თუ გაბედულება — 8 თამაში 1 ტელეფონით!",
+  "icons": [
+    {
+      "src": "/pwa-icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "display": "standalone",
+  "orientation": "portrait"
+}
