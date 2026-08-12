@@ -1,20 +1,42 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Party Pass (sufra.fun) 🎉
 
-# Run and deploy your AI Studio app
+> **Event Ticketing & Nightlife Platform**
 
-This contains everything you need to run your app locally.
+ღონისძიებების, წვეულებებისა და ბილეთების მართვის თანამედროვე პლატფორმა.
 
-View your app in AI Studio: https://ai.studio/apps/809a8a5a-6ced-4e6e-a428-f9b35b75a6a2
+---
 
-## Run Locally
+## 🛠️ ტექნოლოგიური სტეკი (Tech Stack)
 
-**Prerequisites:**  Node.js
+`React` `Next.js` `Vercel` `Tailwind CSS`
 
+---
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🌐 Live Demo & Links
+
+- **Live Web App**: [https://sufra.fun](https://sufra.fun)
+- **Master Ecosystem Dashboard**: [APP Factory Portfolio](https://app-factory-portfolio.vercel.app)
+- **Local Path**: `D:\Projects\01_flagship\party-pass`
+
+---
+
+## ⚡ გაშვების ინსტრუქცია (Run Locally)
+
+1. დააინსტალირეთ დამოკიდებულებები:
+   ```bash
+   npm install
+   ```
+
+2. გააშვით ლოკალური დეველოპმენტ სერვერი:
+   ```bash
+   npm run dev
+   ```
+
+3. პროექტის ბილდის შექმნა (Production Build):
+   ```bash
+   npm run build
+   ```
+
+---
+
+*Developed with ❤️ as part of APP Factory Ecosystem.*
