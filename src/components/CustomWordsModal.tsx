@@ -90,7 +90,7 @@ export const CustomWordsModal: React.FC<CustomWordsModalProps> = ({ isOpen, onCl
         <div className="bg-gradient-to-r from-purple-950/80 via-slate-900 to-indigo-950/80 border border-purple-500/40 p-4 rounded-2xl mb-5 shadow-lg">
           <h4 className="text-xs font-black text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
             <Bot className="w-4 h-4 text-amber-400" />
-            <span>AI Custom Pack Generator 🤖</span>
+            <span>AI თემების გენერატორი ✨</span>
           </h4>
           <p className="text-xs text-slate-300 mb-3">
             ჩაწერეთ ნებისმიერი თემა (მაგ: "Harry Potter", "90-იანები", "IT ოფისი") და AI წამებში შექმნის პაკეტს!
