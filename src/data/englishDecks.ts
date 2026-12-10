@@ -18,7 +18,13 @@ export const EN_IMPOSTER_LOCATIONS: ImposterLocation[] = [
   { id: 'en-loc-9', location: 'Wedding Reception 💍', category: 'Events', roles: ['Bride', 'Groom', 'Best Man', 'DJ', 'Photographer', 'Wedding Crasher', 'Caterer'] },
   { id: 'en-loc-10', location: 'Fitness Gym 🏋️', category: 'Everyday', roles: ['Personal Trainer', 'Bodybuilder', 'Newbie', 'Front Desk', 'Yoga Instructor', 'Spinning Coach', 'Cleaner'] },
   { id: 'en-loc-11', location: 'Ski Resort Chalet ⛷️', category: 'Travel', roles: ['Ski Instructor', 'Snowboarder', 'Lift Operator', 'Medic', 'Chef', 'Tourist', 'Lodge Owner'] },
-  { id: 'en-loc-12', location: 'Supermarket 🛒', category: 'Everyday', roles: ['Cashier', 'Manager', 'Butcher', 'Shopper', 'Security Guard', 'Delivery Driver', 'Baker'] }
+  { id: 'en-loc-12', location: 'Supermarket 🛒', category: 'Everyday', roles: ['Cashier', 'Manager', 'Butcher', 'Shopper', 'Security Guard', 'Delivery Driver', 'Baker'] },
+  { id: 'en-loc-13', location: 'Escape Room 🔐', category: 'Entertainment', roles: ['Game Master', 'Puzzle Genius', 'Panicked Friend', 'Timer Watcher', 'Clue Hunter', 'Leader'] },
+  { id: 'en-loc-14', location: 'Music Festival 🎪', category: 'Nightlife', roles: ['Headliner DJ', 'Security', 'Camper', 'Sound Engineer', 'Food Truck Chef', 'Lost Friend', 'VIP'] },
+  { id: 'en-loc-15', location: 'Subway Train 🚇', category: 'City', roles: ['Conductor', 'Commuter', 'Busker', 'Ticket Inspector', 'Sleeping Passenger', 'Tourist'] },
+  { id: 'en-loc-16', location: 'Haunted Mansion 👻', category: 'Sci-Fi', roles: ['Ghost Hunter', 'Butler', 'Skeptic', 'Medium', 'Real Estate Agent', 'Scared Guest'] },
+  { id: 'en-loc-17', location: 'Beach Club 🏖️', category: 'Travel', roles: ['Lifeguard', 'Bartender', 'DJ', 'Surfer', 'Sunbather', 'Waiter', 'Tourist'] },
+  { id: 'en-loc-18', location: 'Art Museum 🖼️', category: 'City', roles: ['Curator', 'Art Critic', 'Security Guard', 'Tour Guide', 'Art Thief', 'Student'] }
 ];
 
 export const EN_ALIAS_WORDS: AliasWord[] = [
@@ -114,7 +120,15 @@ export const EN_NEVER_HAVE_I_EVER_PROMPTS: NeverHaveIEverPrompt[] = [
   { id: 'en-nh-9', text: 'Never have I ever pretended to be on a phone call to avoid someone.', category: 'MILD' },
   { id: 'en-nh-10', text: 'Never have I ever eaten cold pizza for breakfast.', category: 'MILD' },
   { id: 'en-nh-11', text: 'Never have I ever sent a message to the wrong group chat.', category: 'PARTY' },
-  { id: 'en-nh-12', text: 'Never have I ever made an impulse online purchase at 2 AM.', category: 'PARTY' }
+  { id: 'en-nh-12', text: 'Never have I ever made an impulse online purchase at 2 AM.', category: 'PARTY' },
+  { id: 'en-nh-13', text: 'Never have I ever re-gifted a present someone gave me.', category: 'MILD' },
+  { id: 'en-nh-14', text: 'Never have I ever blamed my pet for something I broke.', category: 'MILD' },
+  { id: 'en-nh-15', text: 'Never have I ever texted my ex after midnight.', category: 'SPICY' },
+  { id: 'en-nh-16', text: 'Never have I ever pretended to like a gift I hated.', category: 'MILD' },
+  { id: 'en-nh-17', text: 'Never have I ever slept through my alarm and missed a flight or exam.', category: 'PARTY' },
+  { id: 'en-nh-18', text: 'Never have I ever danced on a table or chair at a party.', category: 'PARTY' },
+  { id: 'en-nh-19', text: 'Never have I ever had a fake excuse ready to leave a bad date early.', category: 'SPICY' },
+  { id: 'en-nh-20', text: 'Never have I ever read someone else’s texts over their shoulder.', category: 'SPICY' }
 ];
 
 export const EN_MOST_LIKELY_TO_PROMPTS: MostLikelyToPrompt[] = [
@@ -129,7 +143,15 @@ export const EN_MOST_LIKELY_TO_PROMPTS: MostLikelyToPrompt[] = [
   { id: 'en-ml-9', text: 'Who is most likely to start dancing first at any party?', category: 'PARTY' },
   { id: 'en-ml-10', text: 'Who is most likely to eat someone else’s food from the fridge?', category: 'FUNNY' },
   { id: 'en-ml-11', text: 'Who is most likely to adopt a stray cat in a foreign country?', category: 'FUNNY' },
-  { id: 'en-ml-12', text: 'Who is most likely to hog the karaoke mic all night?', category: 'PARTY' }
+  { id: 'en-ml-12', text: 'Who is most likely to hog the karaoke mic all night?', category: 'PARTY' },
+  { id: 'en-ml-13', text: 'Who is most likely to be late to their own birthday party?', category: 'FUNNY' },
+  { id: 'en-ml-14', text: 'Who is most likely to spend their last $20 on late-night street food?', category: 'FUNNY' },
+  { id: 'en-ml-15', text: 'Who is most likely to sneak into a VIP afterparty?', category: 'WILD' },
+  { id: 'en-ml-16', text: 'Who is most likely to accidentally reply-all to a company email?', category: 'FUNNY' },
+  { id: 'en-ml-17', text: 'Who is most likely to start a random argument in Instagram comments at 3 AM?', category: 'FUNNY' },
+  { id: 'en-ml-18', text: 'Who is most likely to wake up in a different city with no explanation?', category: 'WILD' },
+  { id: 'en-ml-19', text: 'Who is most likely to become the group’s unofficial therapist?', category: 'PARTY' },
+  { id: 'en-ml-20', text: 'Who is most likely to say "I’m leaving" and talk by the door for 2 hours?', category: 'FUNNY' }
 ];
 
 export const EN_BOMB_CATEGORIES: BombCategory[] = [
@@ -140,7 +162,15 @@ export const EN_BOMB_CATEGORIES: BombCategory[] = [
   { id: 'en-b-5', name: 'Mobile Apps 📱', ruleHint: 'Name any app on your phone', examples: ['TikTok', 'Spotify', 'Uber'], icon: '📱' },
   { id: 'en-b-6', name: 'Words starting with S 🔤', ruleHint: 'Any English word starting with S', examples: ['Sun', 'Secret', 'Sushi'], icon: '🔤' },
   { id: 'en-b-7', name: 'Things in a Suitcase ✈️', ruleHint: 'Items you pack for a trip', examples: ['Passport', 'Charger', 'Sunglasses'], icon: '✈️' },
-  { id: 'en-b-8', name: 'Animals 🦁', ruleHint: 'Any wild or domestic animal', examples: ['Lion', 'Penguin', 'Dolphin'], icon: '🦁' }
+  { id: 'en-b-8', name: 'Animals 🦁', ruleHint: 'Any wild or domestic animal', examples: ['Lion', 'Penguin', 'Dolphin'], icon: '🦁' },
+  { id: 'en-b-9', name: 'Pizza Toppings 🍕', ruleHint: 'Ingredients on a pizza', examples: ['Pepperoni', 'Mushrooms', 'Olives'], icon: '🍕' },
+  { id: 'en-b-10', name: 'Superheroes 🦸', ruleHint: 'Marvel, DC, or movie heroes', examples: ['Batman', 'Spider-Man', 'Iron Man'], icon: '🦸' },
+  { id: 'en-b-11', name: 'Video Games 🎮', ruleHint: 'Console or PC games', examples: ['GTA', 'FIFA', 'Minecraft'], icon: '🎮' },
+  { id: 'en-b-12', name: 'Things in a Fridge 🧊', ruleHint: 'Food or drinks in the fridge', examples: ['Milk', 'Eggs', 'Cheese'], icon: '🧊' },
+  { id: 'en-b-13', name: 'Music Artists 🎤', ruleHint: 'Singers or bands', examples: ['Coldplay', 'Drake', 'Rihanna'], icon: '🎤' },
+  { id: 'en-b-14', name: 'Countries 🌍', ruleHint: 'Any country in the world', examples: ['Georgia', 'Italy', 'Japan'], icon: '🌍' },
+  { id: 'en-b-15', name: 'Sports ⚽', ruleHint: 'Any Olympic or popular sport', examples: ['Football', 'Tennis', 'Boxing'], icon: '⚽' },
+  { id: 'en-b-16', name: 'Professions 👨‍⚕️', ruleHint: 'Any job or career', examples: ['Doctor', 'Pilot', 'Developer'], icon: '👨‍⚕️' }
 ];
 
 export const EN_CHARADES_PROMPTS: CharadesPrompt[] = [

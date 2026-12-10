@@ -49,6 +49,21 @@ export const SECRET_MISSIONS: SecretMission[] = [
   { id: 'sm-42', missionText: 'აიღე სხვისი სანთებელა ან კალამი ისე, რომ ვერ შეამჩნიოს და 5 წუთში უკან დაუდე.', difficulty: 'SPICY' },
   { id: 'sm-43', missionText: 'საუბრისას 3-ჯერ ახსენე "ჩემი უბნელი" გამოგონილ ისტორიაში.', difficulty: 'EASY' },
   { id: 'sm-44', missionText: 'დაითანხმე {player}, რომ შემდეგ რაუნდში შენი სახელით უპასუხოს კითხვას.', difficulty: 'MEDIUM' },
-  { id: 'sm-45', missionText: 'მიაწოდე ხელსახოცი ან წყალი {player}-ს ზუსტად მაშინ, როცა საერთოდ არ უთხოვია.', difficulty: 'EASY' }
+  { id: 'sm-45', missionText: 'მიაწოდე ხელსახოცი ან წყალი {player}-ს ზუსტად მაშინ, როცა საერთოდ არ უთხოვია.', difficulty: 'EASY' },
+  { id: 'sm-46', missionText: 'დაარწმუნე {player}, რომ კარგად იცი მისი ზოდიაქოს ნიშნის ფარული თვისებები.', difficulty: 'EASY' },
+  { id: 'sm-47', missionText: 'საუბარში ისე მოიხსენიე {player}, თითქოს ერთად ბიზნესს იწყებთ ხვალ.', difficulty: 'MEDIUM' },
+  { id: 'sm-48', missionText: 'გააკეთე ისე, რომ {player}-მ თავისი ხელით დაგისხას სასმელი.', difficulty: 'EASY' },
+  { id: 'sm-49', missionText: 'ყოველთვის, როცა {player2} რაიმეს იტყვის, თავი დაუქნიე და თქვი "ზუსტად!".', difficulty: 'MEDIUM' },
+  { id: 'sm-50', missionText: 'დაითანხმე მაგიდაზე მყოფი 2 ადამიანი, რომ ერთად იმღერონ რომელიმე სიმღერის მისამღერი.', difficulty: 'MEDIUM' },
+  { id: 'sm-51', missionText: 'უთხარი {player}-ს საიდუმლოდ, რომ დღეს ვიღაც მას განსაკუთრებულად აკვირდება.', difficulty: 'SPICY' },
+  { id: 'sm-52', missionText: 'შეაპარე საუბარში სიტყვა "კოსმოსი" 3-ჯერ ისე, რომ არავინ გაიცინოს.', difficulty: 'MEDIUM' },
+  { id: 'sm-53', missionText: 'გადაუღე მაგიდას ფოტო და დაარწმუნე {player}, რომ ეს ფოტო ისტორიაში შევა.', difficulty: 'EASY' },
+  { id: 'sm-54', missionText: 'მოაწყე ისე, რომ {player}-მ და {player2}-მ ადგილები გაცვალონ.', difficulty: 'SPICY' },
+  { id: 'sm-55', missionText: 'თქვი მინიმუმ 3 კომპლიმენტი საჭმელზე ისეთი სერიოზული ტონით, თითქოს კულინარიული კრიტიკოსი ხარ.', difficulty: 'EASY' },
+  { id: 'sm-56', missionText: 'დაარწმუნე ვინმე, რომ ადრე სხვა ქალაქში ზუსტად მისი ორეული გყავს ნანახი.', difficulty: 'MEDIUM' },
+  { id: 'sm-57', missionText: 'შეუმჩნევლად დატოვე შენს ჭიქაში ან თეფშზე რაიმე ნიშანი და ბოლოს აჩვენე {player}-ს.', difficulty: 'EASY' },
+  { id: 'sm-58', missionText: 'დაითანხმე {player}, რომ ხვალ ერთად უყუროთ რომელიმე ფილმს.', difficulty: 'SPICY' },
+  { id: 'sm-59', missionText: 'ყოველ 7 წუთში ერთხელ გაიხედე ფანჯრისკენ და თქვი "რა კარგი ამინდია".', difficulty: 'EASY' },
+  { id: 'sm-60', missionText: 'მოაწყე ისე, რომ სუფრაზე ყველამ ერთდროულად ასწიოს ჭიქა შენი პატარა სიტყვის შემდეგ.', difficulty: 'MEDIUM' }
 ];
 
