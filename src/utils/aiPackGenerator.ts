@@ -54,7 +54,26 @@ const PROCEDURAL_ANGLES = [
 export async function generateAIPack(promptTheme: string): Promise<{ title: string; words: string[] }> {
   const cleanPrompt = promptTheme.trim().toLowerCase();
 
-  // 1. Try real Gemini AI generation if API key is configured
+  // 1. Try secure serverless Gemini endpoint (/api/generate-pack)
+  if (cleanPrompt.length > 1) {
+    try {
+      const res = await fetch('/api/generate-pack', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ theme: promptTheme.trim() })
+      });
+      if (res.status === 200) {
+        const data = await res.json();
+        if (Array.isArray(data?.words) && data.words.length >= 4) {
+          return { title: data.title || `AI: ${promptTheme.trim()} ✨`, words: data.words };
+        }
+      }
+    } catch {
+      // Fall through to client key / templates
+    }
+  }
+
+  // 2. Fallback to client VITE_GEMINI_API_KEY if configured
   const apiKey = import.meta.env.VITE_GEMINI_API_KEY as string | undefined;
   if (apiKey && cleanPrompt.length > 1) {
     try {
