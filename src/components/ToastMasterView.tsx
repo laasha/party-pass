@@ -8,6 +8,7 @@ import { TimerControl } from './TimerControl';
 import { GameIcon } from './GameIcons';
 import { triggerVictoryFireworks } from '../utils/confetti';
 import { aiHostEngine } from '../utils/aiHostEngine';
+import { buildSmartDeck, markDeckItemSeen } from '../utils/smartDeck';
 
 export const ToastMasterView: React.FC = () => {
   const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
@@ -25,18 +26,19 @@ export const ToastMasterView: React.FC = () => {
     if (isSupraOrder) {
       setQueue(raw);
     } else {
-      const shuffled = [...raw];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      setQueue(shuffled);
+      setQueue(buildSmartDeck('toast_master', raw, (t) => t.id, (t) => t.category));
     }
     setCurrentIndex(0);
     setApplauseCount(0);
   }, [selectedCategory, isSupraOrder]);
 
   const currentItem = queue[currentIndex % (queue.length || 1)] || TOAST_PROMPTS[0];
+
+  useEffect(() => {
+    if (currentItem?.id && !isSupraOrder) {
+      markDeckItemSeen('toast_master', currentItem.id);
+    }
+  }, [currentItem?.id, isSupraOrder]);
   const currentSpeaker = players.length > 0 ? players[speakerIdx % players.length] : null;
 
   useEffect(() => {

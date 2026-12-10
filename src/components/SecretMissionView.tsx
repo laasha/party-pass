@@ -7,17 +7,26 @@ import { useSoundEffects } from '../hooks/useSoundEffects';
 import { PlayerManager } from './PlayerManager';
 import { GameIcon } from './GameIcons';
 import { triggerConfetti } from '../utils/confetti';
+import { buildSmartDeck, markDeckItemSeen, personalizePrompt, recordCategorySignal } from '../utils/smartDeck';
 
 export const SecretMissionView: React.FC = () => {
   const { resetToCatalog, players, addScore, syncLiveState } = useGameStore();
   const { playFlip, playCorrect, playWrong, vibrate } = useSoundEffects();
+  const [deck] = useState<SecretMission[]>(() =>
+    buildSmartDeck('secret_mission', SECRET_MISSIONS, (m) => m.id, (m) => m.difficulty)
+  );
   const [activePlayerIdx, setActivePlayerIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [missionStatus, setMissionStatus] = useState<Record<string, 'ACTIVE' | 'COMPLETED' | 'BUSTED'>>({});
   const [showTracker, setShowTracker] = useState(false);
 
   const currentPlayer = players[activePlayerIdx] || players[0];
-  const mission: SecretMission = SECRET_MISSIONS[activePlayerIdx % SECRET_MISSIONS.length];
+  const mission: SecretMission = deck[activePlayerIdx % (deck.length || 1)] || SECRET_MISSIONS[0];
+  const personalizedMissionText = React.useMemo(
+    () => personalizePrompt(mission.missionText, players, currentPlayer?.name),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mission.id, activePlayerIdx]
+  );
 
   const handleNextPlayer = () => {
     playFlip();
@@ -95,7 +104,7 @@ export const SecretMissionView: React.FC = () => {
                   🔒 შენი საიდუმლო დავალება:
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-white leading-snug tracking-tight">
-                  "{mission.missionText}"
+                  "{personalizedMissionText}"
                 </h2>
                 <p className="text-xs text-slate-400">
                   შეასრულე ეს მისია შეუმჩნევლად წვეულების განმავლობაში!
@@ -118,6 +127,10 @@ export const SecretMissionView: React.FC = () => {
               onClick={() => {
                 playFlip();
                 vibrate(40);
+                if (!revealed && mission?.id) {
+                  markDeckItemSeen('secret_mission', mission.id);
+                  recordCategorySignal('secret_mission', mission.difficulty, 1);
+                }
                 setRevealed(!revealed);
               }}
               className="mt-4 py-3 px-6 bg-purple-600 hover:bg-purple-500 text-white font-extrabold rounded-2xl flex items-center gap-2 mx-auto shadow-lg transition active:scale-95 cursor-pointer"

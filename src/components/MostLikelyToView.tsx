@@ -6,10 +6,14 @@ import { useGameStore } from '../store/useGameStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
 import { triggerConfetti } from '../utils/confetti';
+import { buildSmartDeck, markDeckItemSeen, recordCategorySignal } from '../utils/smartDeck';
 
 export const MostLikelyToView: React.FC = () => {
   const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
   const { playFlip, playTick, playGong, playWin, vibrate } = useSoundEffects();
+  const [deck] = useState<MostLikelyToPrompt[]>(() =>
+    buildSmartDeck('most_likely_to', MOST_LIKELY_TO_PROMPTS, (p) => p.id, (p) => p.category)
+  );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [votes, setVotes] = useState<Record<string, number>>({});
@@ -23,7 +27,13 @@ export const MostLikelyToView: React.FC = () => {
 
   useEffect(() => () => clearTimers(), []);
 
-  const currentPrompt: MostLikelyToPrompt = MOST_LIKELY_TO_PROMPTS[currentIndex % MOST_LIKELY_TO_PROMPTS.length];
+  const currentPrompt: MostLikelyToPrompt = deck[currentIndex % (deck.length || 1)] || MOST_LIKELY_TO_PROMPTS[0];
+
+  useEffect(() => {
+    if (currentPrompt?.id) {
+      markDeckItemSeen('most_likely_to', currentPrompt.id);
+    }
+  }, [currentPrompt?.id]);
 
   const handleNext = () => {
     clearTimers();
@@ -70,6 +80,7 @@ export const MostLikelyToView: React.FC = () => {
     if (topEntry) {
       addScore(topEntry[0], 1);
     }
+    recordCategorySignal('most_likely_to', currentPrompt.category, 1);
     syncLiveState({ phase: 'MOST_LIKELY_RESULTS', votes, prompt: currentPrompt.text });
   };
 

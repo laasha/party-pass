@@ -7,6 +7,7 @@ import { TRUTH_OR_DARE_PROMPTS } from '../data/truthOrDarePrompts';
 import { useSettingsStore } from './useSettingsStore';
 import { sendSyncEvent } from '../utils/multiphoneSync';
 import { peerRoom } from '../utils/peerSync';
+import { buildSmartDeck, markDeckItemSeen } from '../utils/smartDeck';
 
 const AVATAR_COLORS = [
   '#EF4444', '#F97316', '#F59E0B', '#10B981', '#06B6D4',
@@ -315,9 +316,15 @@ export const useGameStore = create<GameState>((set, get) => ({
       return { teams: [...newTeams, ...unchanged] };
     }),
 
-  usedImposterLocationIds: [],
-  usedChameleonTopicIds: [],
-  usedPromptIds: [],
+  usedImposterLocationIds: (() => {
+    try { return JSON.parse(localStorage.getItem('sufra_seen_imposter_v1') || '[]'); } catch { return []; }
+  })(),
+  usedChameleonTopicIds: (() => {
+    try { return JSON.parse(localStorage.getItem('sufra_seen_chameleon_v1') || '[]'); } catch { return []; }
+  })(),
+  usedPromptIds: (() => {
+    try { return JSON.parse(localStorage.getItem('sufra_seen_tod_v1') || '[]'); } catch { return []; }
+  })(),
 
   currentLocation: null,
   imposterIds: [],
@@ -461,6 +468,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
       const location = availableLocations[Math.floor(Math.random() * availableLocations.length)] || DEFAULT_LOCATIONS[0];
       newUsedHistory.push(location.id);
+      try { localStorage.setItem('sufra_seen_imposter_v1', JSON.stringify(newUsedHistory)); } catch {}
 
       // Shuffle players and select Imposters, avoiding picking the same Imposter twice in a row if possible
       let availableIndices = players.map((_, i) => i);
@@ -531,7 +539,10 @@ export const useGameStore = create<GameState>((set, get) => ({
         ? allWords
         : allWords.filter(w => w.category === config.category);
       const wordPool = filteredWords.length > 0 ? filteredWords : allWords;
-      const shuffledWords = shuffleArray(wordPool);
+      const shuffledWords = buildSmartDeck('alias', wordPool, (w) => w.id, (w) => w.category);
+      if (shuffledWords[0]) {
+        markDeckItemSeen('alias', shuffledWords[0].id);
+      }
 
       set({
         aliasWordsQueue: shuffledWords.slice(1),

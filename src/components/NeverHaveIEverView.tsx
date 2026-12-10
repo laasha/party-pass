@@ -6,6 +6,7 @@ import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
+import { buildSmartDeck, markDeckItemSeen, recordCategorySignal } from '../utils/smartDeck';
 
 export const NeverHaveIEverView: React.FC = () => {
   const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
@@ -23,16 +24,17 @@ export const NeverHaveIEverView: React.FC = () => {
       if (familySafeMode && p.category === 'SPICY') return false;
       return selectedCategory === 'ALL' ? true : p.category === selectedCategory;
     });
-    const shuffled = [...raw];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    setPromptsQueue(shuffled);
+    setPromptsQueue(buildSmartDeck('nhie', raw, (p) => p.id, (p) => p.category));
     setCurrentIndex(0);
   }, [selectedCategory, familySafeMode]);
 
   const currentPrompt: NeverHaveIEverPrompt = promptsQueue[currentIndex % (promptsQueue.length || 1)] || NEVER_HAVE_I_EVER_PROMPTS[0];
+
+  React.useEffect(() => {
+    if (currentPrompt?.id) {
+      markDeckItemSeen('nhie', currentPrompt.id);
+    }
+  }, [currentPrompt?.id]);
 
   const handleNext = () => {
     playFlip();
@@ -49,6 +51,7 @@ export const NeverHaveIEverView: React.FC = () => {
       setConfessedThisCard((prev) => [...prev, playerId]);
     }
     setSessionShots((prev) => ({ ...prev, [playerId]: (prev[playerId] || 0) + 1 }));
+    recordCategorySignal('nhie', currentPrompt.category, 1);
     addScore(playerId, 1);
   };
 

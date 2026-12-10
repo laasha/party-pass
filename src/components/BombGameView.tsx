@@ -5,6 +5,7 @@ import { BOMB_CATEGORIES, BombCategory } from '../data/bombCategories';
 import { useGameStore } from '../store/useGameStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
+import { buildSmartDeck, markDeckItemSeen } from '../utils/smartDeck';
 
 const BOMB_MODIFIERS = [
   null,
@@ -18,12 +19,21 @@ const BOMB_MODIFIERS = [
 export const BombGameView: React.FC = () => {
   const { syncLiveState, resetToCatalog } = useGameStore();
   const { playTick, playWrong, vibrate } = useSoundEffects();
+  const [deck] = useState<BombCategory[]>(() =>
+    buildSmartDeck('bomb', BOMB_CATEGORIES, (c) => c.id)
+  );
   const [currentCategoryIdx, setCurrentCategoryIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [exploded, setExploded] = useState(false);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
 
-  const category: BombCategory = BOMB_CATEGORIES[currentCategoryIdx % BOMB_CATEGORIES.length];
+  const category: BombCategory = deck[currentCategoryIdx % (deck.length || 1)] || BOMB_CATEGORIES[0];
+
+  useEffect(() => {
+    if (category?.id) {
+      markDeckItemSeen('bomb', category.id);
+    }
+  }, [category?.id]);
   const modifier = BOMB_MODIFIERS[currentCategoryIdx % BOMB_MODIFIERS.length];
   const isDangerZone = isPlaying && timeLeft !== null && timeLeft <= 7;
 

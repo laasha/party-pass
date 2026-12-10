@@ -5,6 +5,7 @@ import { useGameStore } from '../store/useGameStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { TimerControl } from './TimerControl';
 import { GameIcon } from './GameIcons';
+import { buildSmartDeck, markDeckItemSeen } from '../utils/smartDeck';
 
 const TWIST_MODIFIERS = [
   null,
@@ -27,16 +28,16 @@ export const CharadesGameView: React.FC = () => {
   const [playerIdx, setPlayerIdx] = useState(0);
 
   useEffect(() => {
-    // Fisher-Yates shuffle
-    const shuffled = [...CHARADES_PROMPTS];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    setQueue(shuffled);
+    setQueue(buildSmartDeck('charades', CHARADES_PROMPTS, (c) => c.id, (c) => c.category));
   }, []);
 
   const currentItem = queue[currentIndex % (queue.length || 1)] || CHARADES_PROMPTS[0];
+
+  useEffect(() => {
+    if (currentItem?.id) {
+      markDeckItemSeen('charades', currentItem.id);
+    }
+  }, [currentItem?.id]);
   const currentActor = players.length > 0 ? players[playerIdx % players.length] : null;
   const activeTwist = TWIST_MODIFIERS[currentIndex % TWIST_MODIFIERS.length];
 

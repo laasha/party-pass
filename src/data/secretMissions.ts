@@ -28,6 +28,18 @@ export const SECRET_MISSIONS: SecretMission[] = [
   { id: 'sm-21', missionText: 'დაითანხმე ვინმე, რომ გაცვალოთ ტელეფონის ქეისები ან საათი 10 წუთით.', difficulty: 'SPICY' },
   { id: 'sm-22', missionText: 'გააპარე საუბარში 3 ტყუილი ისე, რომ არავინ ეჭვქვეშ არ დააყენოს.', difficulty: 'SPICY' },
   { id: 'sm-23', missionText: 'თქვი "ბრწყინვალე იდეაა!" მინიმუმ 3 სრულიად ჩვეულებრივ ფრაზაზე.', difficulty: 'EASY' },
-  { id: 'sm-24', missionText: 'მოაწყე ისე, რომ მინიმუმ 3 მოთამაშემ ერთდროულად დალიოს სადღეგრძელო შენი ინიციატივით.', difficulty: 'MEDIUM' }
+  { id: 'sm-24', missionText: 'მოაწყე ისე, რომ მინიმუმ 3 მოთამაშემ ერთდროულად დალიოს სადღეგრძელო შენი ინიციატივით.', difficulty: 'MEDIUM' },
+  { id: 'sm-25', missionText: 'დაარწმუნე {player}, რომ ხვალ დილით 6 საათზე სირბილზე ერთად უნდა წახვიდეთ.', difficulty: 'MEDIUM' },
+  { id: 'sm-26', missionText: 'შეუმჩნევლად მიუჯექი {player}-ს გვერდით და გაიმეორე მისი მჯდომარე პოზა ზუსტად 1 წუთის განმავლობაში.', difficulty: 'SPICY' },
+  { id: 'sm-27', missionText: 'უთხარი {player}-ს ისეთი კომპლიმენტი, რომლის მოსმენაზეც გაწითლდება ან გაიცინებს.', difficulty: 'EASY' },
+  { id: 'sm-28', missionText: 'მოაწყე ისე, რომ {player}-მ თავად შემოგთავაზოს სელფის გადაღება.', difficulty: 'MEDIUM' },
+  { id: 'sm-29', missionText: 'საუბარში შეაპარე 3 ქალაქის სახელი ერთ წინადადებაში ისე, რომ ბუნებრივად ჟღერდეს.', difficulty: 'MEDIUM' },
+  { id: 'sm-30', missionText: 'დაითანხმე {player}, რომ მომდევნო 10 წუთი შენი "პირადი მრჩეველი" იყოს.', difficulty: 'EASY' },
+  { id: 'sm-31', missionText: 'ყოველ ჯერზე, როცა {player} ჭიქას აიღებს, შენც აიღე და ჩუმად მიუჭახუნე.', difficulty: 'EASY' },
+  { id: 'sm-32', missionText: 'გააკეთე ისე, რომ მაგიდაზე ვიღაცამ ხმამაღლა იკითხოს "რომელი საათია?".', difficulty: 'MEDIUM' },
+  { id: 'sm-33', missionText: 'დაარწმუნე {player}, რომ ბავშვობაში საცირკო აკრობატიკაზე დადიოდი.', difficulty: 'MEDIUM' },
+  { id: 'sm-34', missionText: 'საუბარში ისე ახსენე "ხინკალი", რომ მინიმუმ 2 ადამიანს მოშივდეს და აღნიშნოს.', difficulty: 'EASY' },
+  { id: 'sm-35', missionText: 'გადაუღე {player}-ს ფარულად მხიარული ფოტო და ბოლოს აჩვენე ყველას.', difficulty: 'SPICY' },
+  { id: 'sm-36', missionText: 'დაითანხმე {player} და {player2}, რომ ერთმანეთს ხელი ჩამოართვან სრულიად უმიზეზოდ.', difficulty: 'MEDIUM' }
 ];
 
