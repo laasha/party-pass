@@ -277,7 +277,7 @@ export const AliasGameView: React.FC = () => {
             )}
 
             <div className="text-xs uppercase tracking-widest text-amber-400 font-bold mb-3">
-              საახსნელი სიტყვა
+              ასახსნელი სიტყვა
             </div>
 
             {/* Main Word */}
