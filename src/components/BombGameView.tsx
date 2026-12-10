@@ -89,7 +89,7 @@ export const BombGameView: React.FC = () => {
           ბომბი (Pass The Bomb) 💣
         </h2>
         <p className="text-xs text-slate-400 mt-1">
-          თქვით სიტყვა კატეგორიიდან და სწრაფად გადაეცით ტელეფონი! ვის ხელშიც აფეთქდება — ის აგებს!
+          თქვით სიტყვა კატეგორიიდან და სწრაფად გადაეცით ტელეფონი! ვის ხელშიც აფეთქდება, ის აგებს!
         </p>
       </div>
 
@@ -133,7 +133,7 @@ export const BombGameView: React.FC = () => {
                   ბომბი აფეთქდა! 💥
                 </h2>
                 <p className="text-xs font-bold text-amber-300">
-                  ვის ხელშიც ტელეფონია — სვამს შოტს! 🍻
+                  ვის ხელშიც ტელეფონია, სვამს შოტს! 🍻
                 </p>
               </motion.div>
             ) : isPlaying ? (

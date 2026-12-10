@@ -50,5 +50,15 @@ export const CHARADES_PROMPTS: CharadesPrompt[] = [
   { id: 'c-37', word: 'მეთევზე დიდი თევზის დაჭერისას 🎣', category: 'ACTIONS', hint: 'ანკესი / სიგრძე' },
   { id: 'c-38', word: 'ლიმონის უმი სახით შეჭმა 🍋', category: 'ACTIONS', hint: 'მჟავე მიმიკა' },
   { id: 'c-39', word: 'ბოულინგში სტრაიკის გატანა 🎳', category: 'ACTIONS', hint: 'ბურთი / კეგლი' },
-  { id: 'c-40', word: 'ფოტოგრაფი მოდელის გადაღებისას 📸', category: 'ACTIONS', hint: 'პოზები / ფლეში' }
+  { id: 'c-40', word: 'ფოტოგრაფი მოდელის გადაღებისას 📸', category: 'ACTIONS', hint: 'პოზები / ფლეში' },
+  { id: 'c-41', word: 'მწვადის შეწვა შამფურზე 🔥', category: 'GEORGIAN_CULTURE', hint: 'მაყალი / ბოლი' },
+  { id: 'c-42', word: 'სუფრაზე მიკროფონის გარეშე სიმღერა 🎶', category: 'GEORGIAN_CULTURE', hint: 'მრავალჟამიერი' },
+  { id: 'c-43', word: 'ზღვაში ცივ წყალში შესვლა 🌊', category: 'ACTIONS', hint: 'კანკალი / სიცივე' },
+  { id: 'c-44', word: 'მეკარე პენალტების სერიის დროს 🥅', category: 'ACTIONS', hint: 'ნახტომი / ბურთი' },
+  { id: 'c-45', word: 'ცოცხალი ბუზის დაჭერა ოთახში 🪰', category: 'ACTIONS', hint: 'ტაში / დევნა' },
+  { id: 'c-46', word: 'კედელზე ლურსმნის მიჭედება და თითზე დარტყმა 🔨', category: 'ACTIONS', hint: 'ჩაქუჩი / ტკივილი' },
+  { id: 'c-47', word: 'ჯეკ ბეღურას სიარული 🏴‍☠️', category: 'MOVIES', hint: 'მეკობრე / კომპასი' },
+  { id: 'c-48', word: 'ტაქსის მძღოლი საცობში 🚕', category: 'GEORGIAN_CULTURE', hint: 'სიგნალი / საჭე' },
+  { id: 'c-49', word: 'სუპერმარკეტში დატვირთული ურიკით სიარული 🛒', category: 'ACTIONS', hint: 'ბორბალი / სალარო' },
+  { id: 'c-50', word: 'მთაში საბაგიროთი ასვლა 🚠', category: 'ACTIONS', hint: 'სიმაღლე / ხედი' }
 ];

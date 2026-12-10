@@ -87,9 +87,9 @@ export interface Translations {
 
 export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
   ka: {
-    catalogTitle: 'SUFRA — სასუფრო & წვეულების თამაშები',
-    catalogSubtitle: 'ითამაშეთ იმპოსტერი, ალიასი, ქამელეონი, სიმართლე თუ მოქმედება და ბომბი მეგობრებთან ერთად — მარტივად და მხიარულად!',
-    heroBadge: 'SUFRA (სუფრა) — #1 წვეულების აპლიკაცია საქართველოში 🍷🥳',
+    catalogTitle: 'SUFRA: სუფრისა და წვეულების თამაშები',
+    catalogSubtitle: 'იმპოსტერი, ალიასი, ქამელეონი, ბომბი და სხვა თამაშები მეგობრებთან ერთად ერთ ტელეფონზე!',
+    heroBadge: 'SUFRA • ქართული წვეულების თამაშები 🍷🥳',
     heroPillPhone: '1 ტელეფონი ჯგუფისთვის',
     heroPillOffline: '100% ოფლაინ რეჟიმი',
     heroPillSpicy: '18+ Spicy რეჟიმები',
@@ -193,7 +193,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
         title: 'პანტომიმა / ჟესტები',
         badge: 'ჟესტების რეჟიმი 🎭',
         players: '2-30 მოთამაშე',
-        description: 'აჩვენეთ სიტყვები მხოლოდ მოძრაობით და მიმიკებით — ხმის ამოღება აკრძალულია!'
+        description: 'აჩვენეთ სიტყვები მხოლოდ მოძრაობით და მიმიკებით, ხმის ამოღების გარეშე!'
       },
       BOMB: {
         title: 'ბომბი',
@@ -211,7 +211,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
         title: 'მე არასოდეს...',
         badge: '18+ / აღიარება 🍷',
         players: '2-20 მოთამაშე',
-        description: 'ვისაც გაუკეთებია — სვამს ან ითვლის ქულას! საუკეთესო საიდუმლოებები.'
+        description: 'ვისაც ეს გაუკეთებია, სვამს ან ითვლის ქულას! საუკეთესო საიდუმლოებები.'
       },
       MOST_LIKELY_TO: {
         title: 'ყველაზე მეტად ვინ...?',
@@ -222,9 +222,9 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
     }
   },
   en: {
-    catalogTitle: 'SUFRA — Party & Feast Games',
-    catalogSubtitle: 'Play Imposter, Alias, Chameleon, Truth or Dare, and Pass the Bomb with friends — effortless and hilarious!',
-    heroBadge: 'SUFRA — #1 Party Games App 🍷🥳',
+    catalogTitle: 'SUFRA: Party & Feast Games',
+    catalogSubtitle: 'Play Imposter, Alias, Chameleon, Truth or Dare, and Pass the Bomb with friends effortlessly!',
+    heroBadge: 'SUFRA • Party Games App 🍷🥳',
     heroPillPhone: '1 Phone for the Group',
     heroPillOffline: '100% Offline Ready',
     heroPillSpicy: '18+ Spicy Modes',
@@ -328,7 +328,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
         title: 'Charades',
         badge: 'Act It Out 🎭',
         players: '2-30 Players',
-        description: 'Act out words using only gestures and expressions — no talking allowed!'
+        description: 'Act out words using only gestures and expressions, no talking allowed!'
       },
       BOMB: {
         title: 'Pass The Bomb',

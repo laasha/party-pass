@@ -188,7 +188,7 @@ export const UnifiedMenuModal: React.FC<UnifiedMenuModalProps> = ({
                 className="p-3 rounded-2xl bg-gradient-to-r from-pink-500/20 to-purple-500/20 hover:from-pink-500/30 text-pink-300 border border-pink-500/40 flex items-center gap-2 text-xs font-bold transition cursor-pointer col-span-2"
               >
                 <span className="text-base">🎁</span>
-                <span>მოიწვიე მეგობარი — 1 კვირა (7 დღე) PRO უფასოდ!</span>
+                <span>მოიწვიე მეგობარი და მიიღე 7 დღე PRO უფასოდ!</span>
               </button>
             )}
           </div>

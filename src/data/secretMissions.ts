@@ -40,6 +40,15 @@ export const SECRET_MISSIONS: SecretMission[] = [
   { id: 'sm-33', missionText: 'დაარწმუნე {player}, რომ ბავშვობაში საცირკო აკრობატიკაზე დადიოდი.', difficulty: 'MEDIUM' },
   { id: 'sm-34', missionText: 'საუბარში ისე ახსენე "ხინკალი", რომ მინიმუმ 2 ადამიანს მოშივდეს და აღნიშნოს.', difficulty: 'EASY' },
   { id: 'sm-35', missionText: 'გადაუღე {player}-ს ფარულად მხიარული ფოტო და ბოლოს აჩვენე ყველას.', difficulty: 'SPICY' },
-  { id: 'sm-36', missionText: 'დაითანხმე {player} და {player2}, რომ ერთმანეთს ხელი ჩამოართვან სრულიად უმიზეზოდ.', difficulty: 'MEDIUM' }
+  { id: 'sm-36', missionText: 'დაითანხმე {player} და {player2}, რომ ერთმანეთს ხელი ჩამოართვან სრულიად უმიზეზოდ.', difficulty: 'MEDIUM' },
+  { id: 'sm-37', missionText: 'შეაპარე საუბარში ფრაზა "სხვათა შორის, მე ასე არ ვფიქრობ" მინიმუმ 3-ჯერ სხვადასხვა თემაზე.', difficulty: 'EASY' },
+  { id: 'sm-38', missionText: 'დაარწმუნე {player}, რომ ცნობილ ქართულ სერიალში ეპიზოდური როლი გქონდა.', difficulty: 'MEDIUM' },
+  { id: 'sm-39', missionText: 'მოაწყე ისე, რომ {player}-მ თავად გკითხოს "ხომ კარგად ხარ?".', difficulty: 'SPICY' },
+  { id: 'sm-40', missionText: 'ყოველთვის, როცა {player} გაიცინებს, შეაქე მისი სიცილი სერიოზული სახით.', difficulty: 'MEDIUM' },
+  { id: 'sm-41', missionText: 'დაითანხმე ვინმე, რომ შენთან ერთად 10 წამიანი თვალით კონტაქტის შეჯიბრი გამართოს.', difficulty: 'EASY' },
+  { id: 'sm-42', missionText: 'აიღე სხვისი სანთებელა ან კალამი ისე, რომ ვერ შეამჩნიოს და 5 წუთში უკან დაუდე.', difficulty: 'SPICY' },
+  { id: 'sm-43', missionText: 'საუბრისას 3-ჯერ ახსენე "ჩემი უბნელი" გამოგონილ ისტორიაში.', difficulty: 'EASY' },
+  { id: 'sm-44', missionText: 'დაითანხმე {player}, რომ შემდეგ რაუნდში შენი სახელით უპასუხოს კითხვას.', difficulty: 'MEDIUM' },
+  { id: 'sm-45', missionText: 'მიაწოდე ხელსახოცი ან წყალი {player}-ს ზუსტად მაშინ, როცა საერთოდ არ უთხოვია.', difficulty: 'EASY' }
 ];
 

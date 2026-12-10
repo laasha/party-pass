@@ -90,7 +90,7 @@ export async function generateAIPack(promptTheme: string): Promise<{ title: stri
 
   // 3. Rich procedural fallback (randomized angles, never "#1 / #2")
   const angles = shuffleFisherYates(PROCEDURAL_ANGLES).slice(0, 12);
-  const generatedWords = angles.map((angle) => `${promptTheme.trim()} — ${angle}`);
+  const generatedWords = angles.map((angle) => `${promptTheme.trim()}: ${angle}`);
 
   return {
     title: `AI: ${promptTheme.trim()} ✨`,

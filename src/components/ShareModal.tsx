@@ -24,7 +24,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'Party Pass — ქართული წვეულების თამაშები 🥳',
+          title: 'SUFRA: ქართული წვეულების თამაშები 🥳',
           text: 'ითამაშე იმპოსტერი, ალიასი, ქამელეონი და სხვა წვეულების თამაშები მეგობრებთან ერთად!',
           url: appUrl
         });

@@ -134,7 +134,7 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
                 className="w-full py-3 bg-gradient-to-r from-amber-500/20 to-purple-600/20 hover:from-amber-500/30 hover:to-purple-600/30 text-amber-300 border border-amber-500/40 font-black text-xs rounded-2xl transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
               >
                 <Gift className="w-4 h-4 text-amber-400" />
-                <span>🎁 მოიწვიე მეგობარი — 1 კვირა (7 დღე) PRO უფასოდ!</span>
+                <span>🎁 მოიწვიე მეგობარი და მიიღე 7 დღე PRO უფასოდ!</span>
               </button>
             )}
 

@@ -70,7 +70,7 @@ export const ProUnlockModal: React.FC<ProUnlockModalProps> = ({ isOpen, onClose 
               გახსენი სრული წვდომა!
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              წლიური გამოწერა — 1 წლიანი სრული წვდომა ყველა თამაშსა და ფუნქციაზე.
+              წლიური გამოწერა: 1 წლიანი სრული წვდომა ყველა თამაშსა და ფუნქციაზე.
             </p>
           </div>
 
@@ -117,7 +117,7 @@ export const ProUnlockModal: React.FC<ProUnlockModalProps> = ({ isOpen, onClose 
                   className="w-full py-4 bg-gradient-to-r from-amber-400 via-orange-500 to-pink-600 hover:from-amber-300 hover:to-pink-500 text-slate-950 font-black text-sm sm:text-base rounded-2xl shadow-lg shadow-amber-900/40 transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <CreditCard className="w-5 h-5" />
-                  <span>{loading ? 'გადახდა იტვირთება...' : '💳 Flitt (BOG / TBC / Apple Pay) — 9.99 ₾ / წელი'}</span>
+                  <span>{loading ? 'გადახდა იტვირთება...' : '💳 Flitt (BOG / TBC / Apple Pay) • 9.99 ₾ / წელი'}</span>
                 </button>
 
                 {/* Promo Code Entry */}

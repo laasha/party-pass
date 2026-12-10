@@ -125,7 +125,7 @@ export const NeverHaveIEverView: React.FC = () => {
             <div className="flex flex-col items-center gap-1.5">
               <div className="flex items-center gap-1.5 text-xs text-amber-300/90 font-bold bg-amber-950/40 border border-amber-800/40 px-3.5 py-2 rounded-xl">
                 <GlassWater className="w-4 h-4 text-amber-400" />
-                <span>ვისაც გაუკეთებია — დალიეთ შოტი! 🍻</span>
+                <span>ვისაც გაუკეთებია, დალიეთ შოტი! 🍻</span>
               </div>
               {topSinner && topSinnerShots > 0 && (
                 <span className="text-[11px] font-extrabold text-pink-300">
@@ -141,7 +141,7 @@ export const NeverHaveIEverView: React.FC = () => {
           <div className="mt-4 bg-slate-900 border border-slate-800 rounded-2xl p-3">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                🍺 ვისაც გაუკეთებია — დააჭირეთ სახელს:
+                🍺 ვისაც გაუკეთებია, დააჭირეთ სახელს:
               </span>
               <button
                 onClick={() => {
