@@ -12,7 +12,16 @@ import { triggerConfetti } from '../utils/confetti';
 import { buildSmartDeck, markDeckItemSeen, recordCategorySignal } from '../utils/smartDeck';
 
 export const MostLikelyToView: React.FC = () => {
-  const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
+  const {
+    players,
+    addScore,
+    syncLiveState,
+    remoteVotes,
+    clearRemoteVotes,
+    submitRemoteVote,
+    joinedRoomCode,
+    resetToCatalog
+  } = useGameStore();
   const { lang, t } = useI18nStore();
   const { playFlip, playTick, playGong, playWin, vibrate } = useSoundEffects();
   const [deck, setDeck] = useState<MostLikelyToPrompt[]>(() => {
@@ -52,6 +61,7 @@ export const MostLikelyToView: React.FC = () => {
     vibrate(30);
     setCountdown(null);
     setVotes({});
+    clearRemoteVotes();
     setShowResults(false);
     setCurrentIndex((prev) => prev + 1);
     syncLiveState({ phase: 'MOST_LIKELY_TO', index: currentIndex + 1 });
@@ -77,25 +87,33 @@ export const MostLikelyToView: React.FC = () => {
     if (showResults) return;
     playFlip();
     vibrate(20);
+    if (joinedRoomCode) {
+      submitRemoteVote(playerId);
+      return;
+    }
     setVotes((prev) => ({ ...prev, [playerId]: (prev[playerId] || 0) + 1 }));
   };
 
-  const totalVotes = Object.values(votes).reduce((acc, v) => acc + v, 0);
+  const combinedVotes: Record<string, number> = {};
+  players.forEach((p) => {
+    combinedVotes[p.id] = (votes[p.id] || 0) + (remoteVotes[p.id] || 0);
+  });
+  const totalVotes = Object.values(combinedVotes).reduce((acc, v) => acc + v, 0);
 
   const handleRevealResults = () => {
     if (totalVotes === 0) return;
     setShowResults(true);
     playWin();
     triggerConfetti();
-    const topEntry = Object.entries(votes).sort((a, b) => b[1] - a[1])[0];
+    const topEntry = Object.entries(combinedVotes).sort((a, b) => b[1] - a[1])[0];
     if (topEntry) {
       addScore(topEntry[0], 1);
     }
     recordCategorySignal('most_likely_to', currentPrompt.category, 1);
-    syncLiveState({ phase: 'MOST_LIKELY_RESULTS', votes, prompt: currentPrompt.text });
+    syncLiveState({ phase: 'MOST_LIKELY_RESULTS', votes: combinedVotes, prompt: currentPrompt.text });
   };
 
-  const topPlayerId = Object.entries(votes).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const topPlayerId = Object.entries(combinedVotes).sort((a, b) => b[1] - a[1])[0]?.[0];
 
   return (
     <div className="w-full max-w-md mx-auto p-4 text-white text-center flex flex-col justify-between min-h-[80vh]">
@@ -175,7 +193,7 @@ export const MostLikelyToView: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-2">
               {players.map((p) => {
-                const count = votes[p.id] || 0;
+                const count = combinedVotes[p.id] || 0;
                 const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
                 const isWinner = showResults && p.id === topPlayerId;
                 return (

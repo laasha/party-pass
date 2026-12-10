@@ -55,6 +55,9 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({ isOpen
             </div>
             <h3 className="text-base font-bold text-white">შეიყვანეთ ადმინის პაროლი</h3>
             <input
+              id="admin-password-input"
+              name="adminPassword"
+              aria-label="Admin password"
               type="password"
               placeholder="ადმინის პაროლი (მაგ: ADMIN123)"
               value={adminPass}

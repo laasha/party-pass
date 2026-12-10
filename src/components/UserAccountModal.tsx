@@ -201,6 +201,9 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
             {/* Email Form */}
             <form onSubmit={handleEmailLogin} className="space-y-3">
               <input
+                id="account-email-input"
+                name="email"
+                aria-label="Email address"
                 type="email"
                 required
                 value={inputEmail}
@@ -209,6 +212,9 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
                 className="w-full bg-slate-950 border border-slate-800 focus:border-purple-500 rounded-2xl px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none transition"
               />
               <input
+                id="account-name-input"
+                name="name"
+                aria-label="Player name"
                 type="text"
                 value={inputName}
                 onChange={(e) => setInputName(e.target.value)}

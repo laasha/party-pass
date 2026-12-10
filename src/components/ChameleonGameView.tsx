@@ -214,6 +214,9 @@ export const ChameleonGameView: React.FC = () => {
           </div>
           <form onSubmit={handleAddClue} className="flex gap-2">
             <input
+              id="chameleon-clue-input"
+              name="chameleonClue"
+              aria-label="1-word clue"
               type="text"
               value={clueInput}
               onChange={(e) => setClueInput(e.target.value)}

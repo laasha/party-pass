@@ -295,10 +295,12 @@ export const MultiPhoneRoomModal: React.FC<MultiPhoneRoomModalProps> = ({ isOpen
           <div className="space-y-4">
             <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-center space-y-3">
               <div>
-                <label className="text-xs font-bold text-slate-300 block mb-1">
+                <label htmlFor="join-player-name-input" className="text-xs font-bold text-slate-300 block mb-1">
                   1. შეიყვანე შენი სახელი:
                 </label>
                 <input
+                  id="join-player-name-input"
+                  name="joinPlayerName"
                   type="text"
                   value={playerNameInput}
                   onChange={(e) => setPlayerNameInput(e.target.value)}
@@ -308,11 +310,13 @@ export const MultiPhoneRoomModal: React.FC<MultiPhoneRoomModalProps> = ({ isOpen
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-300 block mb-1">
+                <label htmlFor="join-room-code-input" className="text-xs font-bold text-slate-300 block mb-1">
                   2. ოთახის კოდი:
                 </label>
                 <div className="space-y-2">
                   <input
+                    id="join-room-code-input"
+                    name="joinRoomCode"
                     type="text"
                     value={joinCodeInput}
                     onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
@@ -350,8 +354,8 @@ export const MultiPhoneRoomModal: React.FC<MultiPhoneRoomModalProps> = ({ isOpen
                   code,
                   pName,
                   (msg) => {
+                    const store = useGameStore.getState();
                     if (msg.type === 'GAME_STARTED' && msg.payload) {
-                      const store = useGameStore.getState();
                       const myIdx = msg.payload.players ? msg.payload.players.findIndex((p: any) => p.name.toLowerCase() === pName.toLowerCase()) : 0;
                       useGameStore.setState({
                         ...msg.payload,
@@ -359,6 +363,17 @@ export const MultiPhoneRoomModal: React.FC<MultiPhoneRoomModalProps> = ({ isOpen
                         gamePhase: 'REVEAL_ROLE',
                         config: { ...store.config, gameType: (msg.gameType as any) || 'IMPOSTER' }
                       });
+                    } else if (msg.type === 'STATE_SYNC' && msg.payload) {
+                      if (msg.payload.phase === 'VOTING') {
+                        useGameStore.setState({ gamePhase: 'VOTING' });
+                      } else if (msg.payload.phase === 'DISCUSSION') {
+                        useGameStore.setState({ gamePhase: 'DISCUSSION' });
+                      } else if (msg.payload.phase === 'GAME_OVER') {
+                        useGameStore.setState({
+                          gamePhase: 'GAME_OVER',
+                          votedPlayerId: msg.payload.votedPlayerId || store.votedPlayerId
+                        });
+                      }
                     }
                   },
                   () => {

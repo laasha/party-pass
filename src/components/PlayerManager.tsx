@@ -142,6 +142,8 @@ export const PlayerManager: React.FC = () => {
           <input
             ref={inputRef}
             id="add-player-input"
+            name="playerName"
+            aria-label="Add player name"
             type="text"
             value={nameInput}
             onChange={(e) => setNameInput(e.target.value)}

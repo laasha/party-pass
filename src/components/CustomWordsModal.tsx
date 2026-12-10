@@ -97,6 +97,9 @@ export const CustomWordsModal: React.FC<CustomWordsModalProps> = ({ isOpen, onCl
           </p>
           <div className="flex gap-2">
             <input
+              id="ai-pack-theme-input"
+              name="aiTheme"
+              aria-label="AI pack theme"
               type="text"
               placeholder="მაგ: Harry Potter..."
               value={aiPrompt}
@@ -124,11 +127,12 @@ export const CustomWordsModal: React.FC<CustomWordsModalProps> = ({ isOpen, onCl
 
           <div className="space-y-3 mb-4">
             <div>
-              <label className="text-xs text-slate-400 font-semibold block mb-1">
+              <label htmlFor="custom-pack-title" className="text-xs text-slate-400 font-semibold block mb-1">
                 ნაკრების დასახელება
               </label>
               <input
                 id="custom-pack-title"
+                name="packTitle"
                 type="text"
                 placeholder="მაგ: ჩვენი სამეგობროს შინაგანი ხუმრობები..."
                 value={packTitle}
