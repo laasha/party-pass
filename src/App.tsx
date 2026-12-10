@@ -61,9 +61,17 @@ export default function App() {
   const [activeRulesGame, setActiveRulesGame] = useState<GameType | null>(null);
   const [selectedModeGame, setSelectedModeGame] = useState<GameType | null>(null);
 
+  const [gameOverCount, setGameOverCount] = useState(0);
+
   React.useEffect(() => {
     if (gamePhase === 'GAME_OVER') {
-      setIsInterstitialAdOpen(true);
+      setGameOverCount((c) => {
+        const next = c + 1;
+        if (next % 3 === 0) {
+          setIsInterstitialAdOpen(true);
+        }
+        return next;
+      });
     }
   }, [gamePhase]);
 

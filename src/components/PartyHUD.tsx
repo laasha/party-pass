@@ -24,6 +24,10 @@ export const PartyHUD: React.FC<PartyHUDProps> = ({
   const { t, lang } = useI18nStore();
   const { liveReactions, sendLiveReaction, isFinalRound, toggleFinalRoundMultiplier } = useGameStore();
   const [commentary, setCommentary] = useState<string>(t.aiHostGreeting);
+
+  useEffect(() => {
+    setCommentary(t.aiHostGreeting);
+  }, [t.aiHostGreeting]);
   const [isMuted, setIsMuted] = useState<boolean>(aiHostEngine.getMuteState());
   const [isOrbExpanded, setIsOrbExpanded] = useState<boolean>(false);
   const [showReactionsBar, setShowReactionsBar] = useState<boolean>(false);
@@ -42,7 +46,7 @@ export const PartyHUD: React.FC<PartyHUDProps> = ({
   };
 
   return (
-    <div className="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-lg">
+    <div className="fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-30 w-[95%] max-w-lg">
       
       {/* Floating Animated Emojis Stream */}
       <div className="absolute -top-14 left-0 right-0 pointer-events-none flex justify-around overflow-hidden h-14 z-40">
@@ -95,10 +99,11 @@ export const PartyHUD: React.FC<PartyHUDProps> = ({
             onClick={handleOrbClick}
             className="cursor-pointer overflow-hidden truncate flex-1 min-w-0"
           >
-            <div className="flex items-center gap-1.5">
-              <span className="text-[9px] font-black tracking-widest text-amber-400 uppercase flex items-center gap-1">
-                <Sparkles className="w-3 h-3" />
-                <span>{t.aiHostTitle}</span>
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-[9px] font-black tracking-wider text-amber-400 uppercase flex items-center gap-1 truncate">
+                <Sparkles className="w-3 h-3 shrink-0" />
+                <span className="hidden sm:inline">{t.aiHostTitle}</span>
+                <span className="sm:hidden">AI HOST</span>
               </span>
               {isFinalRound && (
                 <span className="text-[9px] font-black px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 animate-pulse">

@@ -100,7 +100,8 @@ export const ImposterGameView: React.FC = () => {
         playAlert();
       }
     }
-  }, [gamePhase, votedPlayerId, players, playWin, playAlert, config.timerDuration, currentLocation?.location, syncLiveState]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gamePhase, votedPlayerId]);
 
   // Category filter options
   const categories = [

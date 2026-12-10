@@ -17,11 +17,10 @@ export const LanguageSwitcher: React.FC = () => {
     <div className="relative inline-block text-left">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 text-xs font-extrabold cursor-pointer"
+        className="px-2 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1 text-xs font-extrabold cursor-pointer"
         title="Change Language"
       >
         <Globe className="w-3.5 h-3.5 text-amber-400" />
-        <span>{LANGUAGES.find(l => l.code === lang)?.flag}</span>
         <span className="uppercase text-[10px] font-mono">{lang}</span>
       </button>
 

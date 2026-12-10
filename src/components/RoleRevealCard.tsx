@@ -24,7 +24,8 @@ export const RoleRevealCard: React.FC<RoleRevealCardProps> = ({
   const [isRevealed, setIsRevealed] = useState(false);
   const [hasSeenRole, setHasSeenRole] = useState(false);
   const { playFlip, vibrate } = useSoundEffects();
-  const { joinedRoomCode, players } = useGameStore();
+  const { joinedRoomCode, players, activePlayerIndex } = useGameStore();
+  const isLastPlayer = players.length > 0 && activePlayerIndex + 1 >= players.length;
 
   const handleRevealStart = () => {
     playFlip();
@@ -281,7 +282,7 @@ export const RoleRevealCard: React.FC<RoleRevealCardProps> = ({
           className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-2xl shadow-lg shadow-emerald-900/30 flex items-center justify-center gap-2 text-base transition active:scale-95 cursor-pointer"
         >
           <CheckCircle2 className="w-5 h-5" />
-          <span>გავიგე, შემდეგი მოთამაშე</span>
+          <span>{isLastPlayer ? 'განხილვის დაწყება 🗣️' : 'გავიგე, შემდეგი მოთამაშე'}</span>
         </button>
       )}
     </div>

@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { useSettingsStore } from '../store/useSettingsStore';
 
 export const useSoundEffects = () => {
@@ -150,15 +150,24 @@ export const useSoundEffects = () => {
     }
   }, [getContext, soundEnabled]);
 
-  return {
-    playTick: () => { playSynthSound('tick'); vibrate(15); },
-    playGong: () => { playSynthSound('gong'); vibrate([80, 40, 80]); },
-    playFlip: () => { playSynthSound('flip'); vibrate(25); },
-    playCorrect: () => { playSynthSound('correct'); vibrate([30, 30]); },
-    playWrong: () => { playSynthSound('wrong'); vibrate(100); },
-    playReveal: () => { playSynthSound('reveal'); vibrate([40, 40, 40]); },
-    playAlert: () => { playSynthSound('alert'); vibrate([90, 40, 90]); },
-    playWin: () => { playSynthSound('win'); vibrate([100, 50, 100, 50, 150]); },
+  const playTick = useCallback(() => { playSynthSound('tick'); vibrate(15); }, [playSynthSound, vibrate]);
+  const playGong = useCallback(() => { playSynthSound('gong'); vibrate([80, 40, 80]); }, [playSynthSound, vibrate]);
+  const playFlip = useCallback(() => { playSynthSound('flip'); vibrate(25); }, [playSynthSound, vibrate]);
+  const playCorrect = useCallback(() => { playSynthSound('correct'); vibrate([30, 30]); }, [playSynthSound, vibrate]);
+  const playWrong = useCallback(() => { playSynthSound('wrong'); vibrate(100); }, [playSynthSound, vibrate]);
+  const playReveal = useCallback(() => { playSynthSound('reveal'); vibrate([40, 40, 40]); }, [playSynthSound, vibrate]);
+  const playAlert = useCallback(() => { playSynthSound('alert'); vibrate([90, 40, 90]); }, [playSynthSound, vibrate]);
+  const playWin = useCallback(() => { playSynthSound('win'); vibrate([100, 50, 100, 50, 150]); }, [playSynthSound, vibrate]);
+
+  return useMemo(() => ({
+    playTick,
+    playGong,
+    playFlip,
+    playCorrect,
+    playWrong,
+    playReveal,
+    playAlert,
+    playWin,
     vibrate
-  };
+  }), [playTick, playGong, playFlip, playCorrect, playWrong, playReveal, playAlert, playWin, vibrate]);
 };

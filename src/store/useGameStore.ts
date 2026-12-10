@@ -64,6 +64,7 @@ interface GameState {
   roundMultiplier: number;
   liveReactions: LiveReaction[];
   liveBroadcastPayload: any | null;
+  roomCode: string;
   syncLiveState: (payload: any) => void;
   addScore: (playerId: string, points: number) => void;
   sendLiveReaction: (emoji: string, senderName?: string) => void;
@@ -178,6 +179,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   roundMultiplier: 1,
   liveReactions: [],
   liveBroadcastPayload: null,
+  roomCode: `SUFRA-${Math.floor(100 + Math.random() * 900)}`,
 
   syncLiveState: (payload: any) => {
     const { config } = get();

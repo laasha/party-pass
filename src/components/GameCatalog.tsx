@@ -83,58 +83,58 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
   ];
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-3 sm:py-6 text-white space-y-6 sm:space-y-10">
+    <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-4 text-white space-y-4 sm:space-y-7">
       
       {/* Landing Hero Section */}
       <LandingHeroSection />
 
       {/* Vibe Selector Toolbar */}
-      <div className="flex items-center justify-center gap-2 p-1.5 bg-slate-900/90 border border-purple-500/20 rounded-2xl backdrop-blur-md max-w-md mx-auto shadow-xl">
+      <div className="flex items-center justify-center gap-1 sm:gap-2 p-1 sm:p-1.5 bg-slate-900/90 border border-purple-500/20 rounded-2xl backdrop-blur-md max-w-md mx-auto shadow-xl">
         <button
           onClick={() => setActiveVibe('ALL')}
-          className={`flex-1 py-2 px-3 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`flex-1 py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs font-black transition flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer ${
             activeVibe === 'ALL'
               ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Sparkles className="w-3.5 h-3.5" />
+          <Sparkles className="hidden sm:inline w-3.5 h-3.5" />
           <span>{t.vibeAll}</span>
         </button>
 
         <button
           onClick={() => setActiveVibe('SUFRA')}
-          className={`flex-1 py-2 px-3 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`flex-1 py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs font-black transition flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer ${
             activeVibe === 'SUFRA'
               ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Wine className="w-3.5 h-3.5" />
+          <Wine className="hidden sm:inline w-3.5 h-3.5" />
           <span>{t.vibeSufra}</span>
         </button>
 
         <button
           onClick={() => setActiveVibe('CHILL')}
-          className={`flex-1 py-2 px-3 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`flex-1 py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs font-black transition flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer ${
             activeVibe === 'CHILL'
               ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Zap className="w-3.5 h-3.5" />
+          <Zap className="hidden sm:inline w-3.5 h-3.5" />
           <span>{t.vibeChill}</span>
         </button>
 
         <button
           onClick={() => setActiveVibe('SPICY')}
-          className={`flex-1 py-2 px-3 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`flex-1 py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs font-black transition flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer ${
             activeVibe === 'SPICY'
               ? 'bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-md'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Flame className="w-3.5 h-3.5" />
+          <Flame className="hidden sm:inline w-3.5 h-3.5" />
           <span>{t.vibeSpicy}</span>
         </button>
       </div>

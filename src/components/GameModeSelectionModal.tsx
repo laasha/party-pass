@@ -1,6 +1,7 @@
 import React from 'react';
-import { Smartphone, Users, QrCode, ArrowRight, X, Sparkles } from 'lucide-react';
+import { Smartphone, QrCode, X, Sparkles } from 'lucide-react';
 import { GameType } from '../types';
+import { useI18nStore } from '../store/useI18nStore';
 
 interface GameModeSelectionModalProps {
   isOpen: boolean;
@@ -17,6 +18,7 @@ export const GameModeSelectionModal: React.FC<GameModeSelectionModalProps> = ({
   onSelectOnePhone,
   onSelectMultiPhone
 }) => {
+  const { t } = useI18nStore();
   if (!isOpen || !gameType) return null;
 
   return (
@@ -37,10 +39,10 @@ export const GameModeSelectionModal: React.FC<GameModeSelectionModalProps> = ({
             🍷
           </div>
           <h3 className="text-xl font-black bg-gradient-to-r from-amber-300 via-rose-200 to-purple-300 bg-clip-text text-transparent">
-            როგორ გსურთ თამაში? 🎲
+            {t.ui.howToPlayTitle}
           </h3>
           <p className="text-xs text-slate-400 mt-1">
-            აირჩიეთ წვეულებისთვის მოსახერხებელი რეჟიმი:
+            {t.ui.howToPlaySub}
           </p>
         </div>
 
@@ -61,14 +63,14 @@ export const GameModeSelectionModal: React.FC<GameModeSelectionModalProps> = ({
             <div className="flex-1">
               <div className="flex items-center justify-between">
                 <h4 className="font-extrabold text-sm text-white group-hover:text-amber-300 transition-colors">
-                  📱 1 ტელეფონით (Pass the Phone)
+                  {t.ui.onePhoneTitle}
                 </h4>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-950 text-amber-400 border border-amber-800 tracking-normal">
-                  კლასიკური
+                  {t.ui.onePhoneBadge}
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                ტელეფონი გადადის ხელიდან ხელში. იდეალურია 2-6 კაციანი სუფრისთვის!
+                {t.ui.onePhoneDesc}
               </p>
             </div>
           </button>
@@ -87,15 +89,15 @@ export const GameModeSelectionModal: React.FC<GameModeSelectionModalProps> = ({
             <div className="flex-1">
               <div className="flex items-center justify-between">
                 <h4 className="font-extrabold text-sm text-white group-hover:text-purple-300 transition-colors">
-                  📲 ყველა თავისი ტელეფონით (QR)
+                  {t.ui.multiPhoneTitle}
                 </h4>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-900 text-purple-200 border border-purple-700 flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-amber-400" />
-                  ონლაინ/QR
+                  {t.ui.multiPhoneBadge}
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                დაასკანერეთ QR კოდი. თითოეული მეგობარი თავის ეკრანს უყურებს!
+                {t.ui.multiPhoneDesc}
               </p>
             </div>
           </button>

@@ -3,6 +3,7 @@ import { Smartphone, Users, QrCode, ArrowRight, Check, Copy, Wifi, Sparkles, X, 
 import { useGameStore } from '../store/useGameStore';
 import { peerRoom } from '../utils/peerSync';
 import { QrScannerModal } from './QrScannerModal';
+import { QrCodeImage } from './QrCodeImage';
 
 interface MultiPhoneRoomModalProps {
   isOpen: boolean;
@@ -21,10 +22,10 @@ export const MultiPhoneRoomModal: React.FC<MultiPhoneRoomModalProps> = ({ isOpen
     toggleTeamMode,
     distributePlayersToTeams,
     teams,
-    config
+    config,
+    roomCode
   } = useGameStore();
 
-  const [roomCode] = useState(() => `SUFRA-${Math.floor(100 + Math.random() * 900)}`);
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<'HOST' | 'JOIN'>('HOST');
   const [joinCodeInput, setJoinCodeInput] = useState('');
@@ -141,14 +142,10 @@ export const MultiPhoneRoomModal: React.FC<MultiPhoneRoomModalProps> = ({ isOpen
                 {roomCode}
               </div>
 
-              {/* Instant Camera QR Code */}
+              {/* Instant Offline Camera QR Code */}
               <div className="my-3 flex flex-col items-center justify-center">
                 <div className="p-2.5 bg-white rounded-2xl shadow-lg border border-purple-300 inline-block">
-                  <img
-                    src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(roomUrl)}`}
-                    alt="Scan Room QR Code"
-                    className="w-36 h-36 rounded-xl"
-                  />
+                  <QrCodeImage value={roomUrl} size={160} className="w-36 h-36 rounded-xl" />
                 </div>
                 <span className="text-[10px] font-bold text-amber-300 mt-1.5 flex items-center gap-1">
                   📷 დაანახე კამერა მეგობრებს დასასკანერებლად!

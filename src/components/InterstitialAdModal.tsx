@@ -73,20 +73,14 @@ export const InterstitialAdModal: React.FC<InterstitialAdModalProps> = ({
           </p>
         </div>
 
-        {/* Action Button: Timer Countdown or Instant Close */}
+        {/* Action Button: Instant Close (No Forced Wait) */}
         <div className="pt-4 border-t border-slate-800">
-          {countdown > 0 ? (
-            <div className="py-3 px-4 rounded-2xl bg-slate-800 text-slate-400 font-bold text-xs">
-              რეკლამა დაიხურება {countdown} წამში...
-            </div>
-          ) : (
-            <button
-              onClick={onClose}
-              className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg transition active:scale-95 cursor-pointer flex items-center justify-center gap-2"
-            >
-              <span>განაგრძეთ თამაში ▶</span>
-            </button>
-          )}
+          <button
+            onClick={onClose}
+            className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg transition active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>განაგრძეთ თამაში ▶</span>
+          </button>
         </div>
 
       </div>

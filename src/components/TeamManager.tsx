@@ -33,7 +33,7 @@ export const TeamManager: React.FC = () => {
         {/* Toggle Switch */}
         <button
           onClick={toggleTeamMode}
-          className={`px-4 py-2 rounded-2xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
+          className={`px-3.5 py-2 rounded-2xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
             isTeamMode
               ? 'bg-gradient-to-r from-red-500 to-blue-600 text-white shadow-lg'
               : 'bg-slate-800 text-slate-400 hover:text-white'

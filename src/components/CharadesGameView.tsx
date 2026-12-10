@@ -91,9 +91,11 @@ export const CharadesGameView: React.FC = () => {
 
         <button
           onClick={resetToCatalog}
-          className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"
+          className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white flex items-center gap-1.5 text-xs font-bold cursor-pointer"
+          title="კატალოგში დაბრუნება"
         >
           <Home className="w-4 h-4" />
+          <span className="hidden sm:inline">კატალოგი</span>
         </button>
       </div>
 

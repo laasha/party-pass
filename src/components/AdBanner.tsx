@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Crown, X } from 'lucide-react';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { useI18nStore } from '../store/useI18nStore';
 
 interface AdBannerProps {
   onOpenPro: () => void;
@@ -8,6 +9,7 @@ interface AdBannerProps {
 
 export const AdBanner: React.FC<AdBannerProps> = ({ onOpenPro }) => {
   const { isProUser } = useSettingsStore();
+  const { t } = useI18nStore();
   const [dismissed, setDismissed] = useState(false);
   const adsenseClient = import.meta.env.VITE_ADSENSE_CLIENT as string | undefined;
 
@@ -50,7 +52,7 @@ export const AdBanner: React.FC<AdBannerProps> = ({ onOpenPro }) => {
                 SUFRA PRO
               </span>
               <span className="truncate">
-                გახსენი ყველა 18+ პაკეტი, AI თამადა, Smart TV Host და 0 რეკლამა! 🍷✨
+                {t.ui.proBannerText}
               </span>
             </div>
           )}
@@ -63,7 +65,7 @@ export const AdBanner: React.FC<AdBannerProps> = ({ onOpenPro }) => {
             className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-slate-950 font-black text-[11px] flex items-center gap-1 transition active:scale-95 cursor-pointer shadow-md"
           >
             <Crown className="w-3.5 h-3.5 fill-current" />
-            <span>გათიშე PRO-თი 💎</span>
+            <span>{t.ui.proBannerBtn}</span>
           </button>
 
           <button

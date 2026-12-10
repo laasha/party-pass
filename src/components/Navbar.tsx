@@ -45,16 +45,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="w-full bg-slate-900/90 backdrop-blur-md border-b border-slate-800 text-white sticky top-0 z-50 px-3 py-2.5 shadow-lg">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
+      <header className="w-full bg-slate-900/90 backdrop-blur-md border-b border-slate-800 text-white sticky top-0 z-40 px-2.5 sm:px-3 py-2 sm:py-2.5 shadow-lg overflow-x-clip">
+        <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
           
           {/* Left: Brand Logo */}
-          <div className="flex items-center gap-2 cursor-pointer" onClick={resetToCatalog}>
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 flex items-center justify-center shadow-md shadow-amber-500/20 border border-amber-400/30">
-              <span className="text-lg">🍷</span>
+          <div className="flex items-center gap-2 cursor-pointer min-w-0 shrink-0" onClick={resetToCatalog}>
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 flex items-center justify-center shadow-md shadow-amber-500/20 border border-amber-400/30 shrink-0">
+              <span className="text-base sm:text-lg">🍷</span>
             </div>
-            <div>
-              <h1 className="font-black text-lg tracking-wider leading-none bg-gradient-to-r from-amber-300 via-rose-300 to-purple-300 bg-clip-text text-transparent flex items-center gap-1.5">
+            <div className="min-w-0">
+              <h1 className="font-black text-base sm:text-lg tracking-wider leading-none bg-gradient-to-r from-amber-300 via-rose-300 to-purple-300 bg-clip-text text-transparent flex items-center gap-1">
                 <span>SUFRA</span>
                 {isProUser && <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-amber-400 text-slate-950 font-black">PRO</span>}
               </h1>
@@ -66,21 +66,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Right: Sleek Mobile-First Action Buttons */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
 
             {/* Language Switcher Dropdown */}
             <LanguageSwitcher />
 
-            {/* Smart TV Host Mode Button */}
+            {/* Smart TV Host Mode Button (Desktop/Tablet) */}
             {onOpenTVHost && (
               <button
                 id="nav-tv-host-btn"
                 onClick={onOpenTVHost}
-                className="px-2.5 py-2 rounded-xl bg-purple-950/80 hover:bg-purple-900/80 text-amber-300 border border-purple-500/40 transition flex items-center gap-1.5 text-xs font-black cursor-pointer shadow-sm"
+                className="hidden sm:flex px-2.5 py-2 rounded-xl bg-purple-950/80 hover:bg-purple-900/80 text-amber-300 border border-purple-500/40 transition items-center gap-1.5 text-xs font-black cursor-pointer shadow-sm"
                 title="Smart TV Mode"
               >
                 <Tv className="w-4 h-4 text-amber-400" />
-                <span className="hidden sm:inline">{t.smartTVBtn}</span>
+                <span>{t.smartTVBtn}</span>
               </button>
             )}
 

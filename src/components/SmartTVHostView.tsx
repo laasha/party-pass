@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Tv, QrCode, Users, Trophy, Play, Pause, RefreshCw, Volume2, Sparkles, X, ArrowLeft, Cast, MonitorUp } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { GameIcon } from './GameIcons';
+import { QrCodeImage } from './QrCodeImage';
 
 interface SmartTVHostViewProps {
   onClose: () => void;
 }
 
 export const SmartTVHostView: React.FC<SmartTVHostViewProps> = ({ onClose }) => {
-  const { config, players, activePlayerIndex, liveBroadcastPayload } = useGameStore();
-  const [roomCode] = useState(() => Math.floor(1000 + Math.random() * 9000).toString());
+  const { config, players, activePlayerIndex, liveBroadcastPayload, roomCode } = useGameStore();
   const [tvTimer, setTvTimer] = useState(60);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [isCasting, setIsCasting] = useState(false);
@@ -71,8 +71,12 @@ export const SmartTVHostView: React.FC<SmartTVHostViewProps> = ({ onClose }) => 
 
         {/* Room Join QR Code Info Box */}
         <div className="flex items-center gap-6 bg-slate-900/90 border border-slate-800 px-6 py-3 rounded-2xl shadow-xl">
-          <div className="w-14 h-14 bg-white rounded-xl p-1.5 flex items-center justify-center shadow-md">
-            <QrCode className="w-full h-full text-slate-950" />
+          <div className="w-16 h-16 bg-white rounded-xl p-1 flex items-center justify-center shadow-md shrink-0">
+            <QrCodeImage
+              value={`${typeof window !== 'undefined' ? window.location.origin : 'https://sufra.fun'}/?join=${roomCode}`}
+              size={120}
+              className="w-14 h-14 rounded-lg"
+            />
           </div>
           <div>
             <span className="text-xs font-bold text-amber-400 uppercase tracking-widest block">
@@ -82,7 +86,7 @@ export const SmartTVHostView: React.FC<SmartTVHostViewProps> = ({ onClose }) => 
               SUFRA.FUN
             </span>
             <span className="text-xs font-mono text-purple-400 font-bold block">
-              ოთახის კოდი: #{roomCode}
+              ოთახის კოდი: {roomCode}
             </span>
           </div>
 

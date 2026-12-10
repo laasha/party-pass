@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Play, CheckCircle2, XCircle, Clock, Award, ArrowRight, Flame } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { PlayerManager } from './PlayerManager';
+import { FastStartPresets } from './FastStartPresets';
 import { useTimer } from '../hooks/useTimer';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
@@ -119,6 +120,7 @@ export const AliasGameView: React.FC = () => {
 
         {/* Player setup */}
         <div className="mb-6">
+          <FastStartPresets />
           <PlayerManager />
         </div>
 
@@ -324,7 +326,7 @@ export const AliasGameView: React.FC = () => {
             onClick={handleCorrect}
             className="py-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black rounded-2xl flex items-center justify-center gap-2 text-base transition active:scale-95 cursor-pointer shadow-lg shadow-emerald-900/40"
           >
-            <CheckCircle2 className="w-6 h-6 text-slate-950 fill-current" />
+            <CheckCircle2 className="w-6 h-6 text-slate-950" />
             <span>გამოიცნო! (+1)</span>
           </button>
         </div>

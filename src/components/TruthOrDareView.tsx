@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Sparkles, HelpCircle, Flame, RotateCcw, User, ArrowRight } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { PlayerManager } from './PlayerManager';
+import { FastStartPresets } from './FastStartPresets';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
 
@@ -65,6 +66,7 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onOpenPunishme
         </div>
 
         <div className="mb-6">
+          <FastStartPresets />
           <PlayerManager />
         </div>
 

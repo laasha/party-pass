@@ -56,6 +56,32 @@ export interface Translations {
   freeBadge: string;
   roomJoinBtn: string;
   roomCreateBtn: string;
+  ui: {
+    howToPlayTitle: string;
+    howToPlaySub: string;
+    onePhoneTitle: string;
+    onePhoneBadge: string;
+    onePhoneDesc: string;
+    multiPhoneTitle: string;
+    multiPhoneBadge: string;
+    multiPhoneDesc: string;
+    proBannerText: string;
+    proBannerBtn: string;
+    resumeTitle: string;
+    resumeQuestion: string;
+    resumeBtn: string;
+    playersTitle: string;
+    readyBadge: string;
+    minRequiredBadge: string;
+    addPlayersSub: string;
+    shuffleBtn: string;
+    clearBtn: string;
+    houseRulesBtn: string;
+    passPhoneTitle: string;
+    passPhoneReady: string;
+    nextCard: string;
+    startGame: string;
+  };
   games: Record<GameType, GameTranslation>;
 }
 
@@ -106,6 +132,32 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
     freeBadge: 'უფასო 🎁',
     roomJoinBtn: 'ოთახში შესვლა 🚪',
     roomCreateBtn: 'ოთახის შექმნა ➕',
+    ui: {
+      howToPlayTitle: 'როგორ გსურთ თამაში? 🎲',
+      howToPlaySub: 'აირჩიეთ წვეულებისთვის მოსახერხებელი რეჟიმი:',
+      onePhoneTitle: '📱 1 ტელეფონით (Pass the Phone)',
+      onePhoneBadge: 'კლასიკური',
+      onePhoneDesc: 'ტელეფონი გადადის ხელიდან ხელში. იდეალურია 2-6 კაციანი სუფრისთვის!',
+      multiPhoneTitle: '📲 ყველა თავისი ტელეფონით (QR)',
+      multiPhoneBadge: 'ონლაინ/QR',
+      multiPhoneDesc: 'დაასკანერეთ QR კოდი. თითოეული მეგობარი თავის ეკრანს უყურებს!',
+      proBannerText: 'გახსენი ყველა 18+ პაკეტი, AI თამადა, Smart TV Host და 0 რეკლამა! 🍷✨',
+      proBannerBtn: 'გათიშე PRO-თი 💎',
+      resumeTitle: 'შეწყვეტილი თამაში:',
+      resumeQuestion: 'გსურთ გაგრძელება?',
+      resumeBtn: 'გაგრძელება',
+      playersTitle: 'მოთამაშეები',
+      readyBadge: 'მზად ხართ! ✨',
+      minRequiredBadge: 'საჭიროა მინიმუმ',
+      addPlayersSub: 'დაამატეთ {min}-იდან 30-მდე მეგობარი ერთად სათამაშოდ',
+      shuffleBtn: 'აურიე',
+      clearBtn: 'გასუფთავება',
+      houseRulesBtn: 'სახლის წესები (House Rules)',
+      passPhoneTitle: 'გადაეცი ტელეფონი',
+      passPhoneReady: 'მზად ვარ, მაჩვენე როლი 👁️',
+      nextCard: 'შემდეგი ბარათი',
+      startGame: 'თამაშის დაწყება'
+    },
     games: {
       IMPOSTER: {
         title: 'იმპოსტერი',
@@ -215,6 +267,32 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
     freeBadge: 'Free 🎁',
     roomJoinBtn: 'Join Room 🚪',
     roomCreateBtn: 'Create Room ➕',
+    ui: {
+      howToPlayTitle: 'How do you want to play? 🎲',
+      howToPlaySub: 'Choose the best mode for your party:',
+      onePhoneTitle: '📱 1 Phone (Pass the Phone)',
+      onePhoneBadge: 'Classic',
+      onePhoneDesc: 'Pass one phone around the table. Ideal for 2–6 players!',
+      multiPhoneTitle: '📲 Everyone on Own Phone (QR)',
+      multiPhoneBadge: 'Online/QR',
+      multiPhoneDesc: 'Scan the QR code. Each friend plays from their own screen!',
+      proBannerText: 'Unlock all 18+ packs, AI Host, Smart TV Mode & 0 Ads! 🍷✨',
+      proBannerBtn: 'Go PRO 💎',
+      resumeTitle: 'Paused game:',
+      resumeQuestion: 'Resume?',
+      resumeBtn: 'Resume',
+      playersTitle: 'Players',
+      readyBadge: 'Ready! ✨',
+      minRequiredBadge: 'Need at least',
+      addPlayersSub: 'Add {min} to 30 friends to play together',
+      shuffleBtn: 'Shuffle',
+      clearBtn: 'Clear',
+      houseRulesBtn: 'House Rules',
+      passPhoneTitle: 'Pass the phone to',
+      passPhoneReady: 'I am ready, show role 👁️',
+      nextCard: 'Next Card',
+      startGame: 'Start Game'
+    },
     games: {
       IMPOSTER: {
         title: 'Imposter',
@@ -324,6 +402,32 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
     freeBadge: 'Gratis 🎁',
     roomJoinBtn: 'Unirse a Sala 🚪',
     roomCreateBtn: 'Crear Sala ➕',
+    ui: {
+      howToPlayTitle: '¿Cómo quieren jugar? 🎲',
+      howToPlaySub: 'Elige el mejor modo para tu fiesta:',
+      onePhoneTitle: '📱 1 Teléfono (Pass the Phone)',
+      onePhoneBadge: 'Clásico',
+      onePhoneDesc: 'Pasa un teléfono por la mesa. ¡Ideal para 2–6 jugadores!',
+      multiPhoneTitle: '📲 Cada uno en su teléfono (QR)',
+      multiPhoneBadge: 'Online/QR',
+      multiPhoneDesc: 'Escanea el código QR. ¡Cada amigo juega desde su pantalla!',
+      proBannerText: '¡Desbloquea todos los packs 18+, AI Host, TV Mode y 0 Anuncios! 🍷✨',
+      proBannerBtn: 'Activar PRO 💎',
+      resumeTitle: 'Juego pausado:',
+      resumeQuestion: '¿Continuar?',
+      resumeBtn: 'Continuar',
+      playersTitle: 'Jugadores',
+      readyBadge: '¡Listos! ✨',
+      minRequiredBadge: 'Mínimo',
+      addPlayersSub: 'Añade de {min} a 30 amigos para jugar',
+      shuffleBtn: 'Mezclar',
+      clearBtn: 'Limpiar',
+      houseRulesBtn: 'Reglas de la Casa',
+      passPhoneTitle: 'Pasa el teléfono a',
+      passPhoneReady: 'Listo, ver mi rol 👁️',
+      nextCard: 'Siguiente Tarjeta',
+      startGame: 'Empezar Juego'
+    },
     games: {
       IMPOSTER: {
         title: 'Impostor',
@@ -433,6 +537,32 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
     freeBadge: 'Kostenlos 🎁',
     roomJoinBtn: 'Raum Beitreten 🚪',
     roomCreateBtn: 'Raum Erstellen ➕',
+    ui: {
+      howToPlayTitle: 'Wie wollt ihr spielen? 🎲',
+      howToPlaySub: 'Wählt den passenden Modus für eure Runde:',
+      onePhoneTitle: '📱 1 Handy (Pass the Phone)',
+      onePhoneBadge: 'Klassik',
+      onePhoneDesc: 'Reicht ein Handy herum. Ideal für 2–6 Spieler!',
+      multiPhoneTitle: '📲 Jeder am eigenen Handy (QR)',
+      multiPhoneBadge: 'Online/QR',
+      multiPhoneDesc: 'QR-Code scannen. Jeder spielt auf dem eigenen Bildschirm!',
+      proBannerText: 'Alle 18+ Packs, AI Host, TV-Modus & 0 Werbung freischalten! 🍷✨',
+      proBannerBtn: 'PRO holen 💎',
+      resumeTitle: 'Pausiertes Spiel:',
+      resumeQuestion: 'Fortsetzen?',
+      resumeBtn: 'Fortsetzen',
+      playersTitle: 'Spieler',
+      readyBadge: 'Bereit! ✨',
+      minRequiredBadge: 'Mindestens',
+      addPlayersSub: 'Fügt {min} bis 30 Freunde hinzu',
+      shuffleBtn: 'Mischen',
+      clearBtn: 'Leeren',
+      houseRulesBtn: 'Hausregeln',
+      passPhoneTitle: 'Handy weitergeben an',
+      passPhoneReady: 'Bereit, Rolle zeigen 👁️',
+      nextCard: 'Nächste Karte',
+      startGame: 'Spiel starten'
+    },
     games: {
       IMPOSTER: {
         title: 'Imposter',

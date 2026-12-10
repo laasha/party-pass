@@ -8,12 +8,13 @@ import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
 
 export const NeverHaveIEverView: React.FC = () => {
-  const { players, syncLiveState, resetToCatalog } = useGameStore();
+  const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
   const { playFlip, vibrate } = useSoundEffects();
   const [selectedCategory, setSelectedCategory] = useState<'ALL' | 'PARTY' | 'MILD' | 'SPICY'>('ALL');
   const [promptsQueue, setPromptsQueue] = useState<NeverHaveIEverPrompt[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [confessedThisCard, setConfessedThisCard] = useState<string[]>([]);
+  const [sessionShots, setSessionShots] = useState<Record<string, number>>({});
 
   const { familySafeMode } = useSettingsStore();
 
@@ -47,16 +48,14 @@ export const NeverHaveIEverView: React.FC = () => {
     if (!confessedThisCard.includes(playerId)) {
       setConfessedThisCard((prev) => [...prev, playerId]);
     }
-    useGameStore.setState((state) => ({
-      players: state.players.map((p) =>
-        p.id === playerId ? { ...p, score: (p.score || 0) + 1 } : p
-      )
-    }));
+    setSessionShots((prev) => ({ ...prev, [playerId]: (prev[playerId] || 0) + 1 }));
+    addScore(playerId, 1);
   };
 
   const topSinner = players.length > 0
-    ? [...players].sort((a, b) => (b.score || 0) - (a.score || 0))[0]
+    ? [...players].sort((a, b) => (sessionShots[b.id] || 0) - (sessionShots[a.id] || 0))[0]
     : null;
+  const topSinnerShots = topSinner ? (sessionShots[topSinner.id] || 0) : 0;
 
   return (
     <div className="w-full max-w-md mx-auto p-4 text-white text-center flex flex-col justify-between min-h-[80vh]">
@@ -111,7 +110,7 @@ export const NeverHaveIEverView: React.FC = () => {
           >
             {/* Top Category Badge */}
             <span className="px-3.5 py-1 rounded-full text-[10px] font-black tracking-widest uppercase border bg-pink-950/60 border-pink-800 text-pink-300">
-              {currentPrompt.category === 'SPICY' ? '🔞 18+ Spicy' : currentPrompt.category === 'PARTY' ? '🎉 Party' : '😇 Mild'}
+              {currentPrompt.category === 'SPICY' ? '🔞 18+ ცხარე' : currentPrompt.category === 'PARTY' ? '🎉 წვეულება' : '😇 მსუბუქი'}
             </span>
 
             {/* Main Prompt Text */}
@@ -125,9 +124,9 @@ export const NeverHaveIEverView: React.FC = () => {
                 <GlassWater className="w-4 h-4 text-amber-400" />
                 <span>ვისაც გაუკეთებია — დალიეთ შოტი! 🍻</span>
               </div>
-              {topSinner && (topSinner.score || 0) > 0 && (
+              {topSinner && topSinnerShots > 0 && (
                 <span className="text-[11px] font-extrabold text-pink-300">
-                  😈 ყველაზე ცოდვილი: {topSinner.name} ({topSinner.score} შოტი) • ამ კარტზე: {confessedThisCard.length}
+                  😈 ყველაზე ცოდვილი: {topSinner.name} ({topSinnerShots} შოტი) • ამ კარტზე: {confessedThisCard.length}
                 </span>
               )}
             </div>
@@ -144,9 +143,8 @@ export const NeverHaveIEverView: React.FC = () => {
               <button
                 onClick={() => {
                   playFlip();
-                  useGameStore.setState((state) => ({
-                    players: state.players.map((p) => ({ ...p, score: 0 }))
-                  }));
+                  setSessionShots({});
+                  setConfessedThisCard([]);
                 }}
                 className="text-[10px] font-bold text-amber-400 hover:text-amber-300 underline cursor-pointer"
               >
@@ -155,9 +153,10 @@ export const NeverHaveIEverView: React.FC = () => {
             </div>
             <div className="flex flex-wrap justify-center gap-2">
               {(() => {
-                const maxScore = Math.max(...players.map((p) => p.score || 0), 0);
+                const maxScore = Math.max(...players.map((p) => sessionShots[p.id] || 0), 0);
                 return players.map((player) => {
-                  const isLeader = maxScore > 0 && (player.score || 0) === maxScore;
+                  const shots = sessionShots[player.id] || 0;
+                  const isLeader = maxScore > 0 && shots === maxScore;
                   return (
                     <button
                       key={player.id}
@@ -172,7 +171,7 @@ export const NeverHaveIEverView: React.FC = () => {
                       <span>{player.name}</span>
                       {isLeader && <span className="text-xs animate-bounce" title="შოტების ლიდერი">👑</span>}
                       <span className="bg-amber-500 text-slate-950 px-2 py-0.5 rounded-md text-[11px] font-black">
-                        🍺 {player.score || 0}
+                        🍺 {shots}
                       </span>
                     </button>
                   );

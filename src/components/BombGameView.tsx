@@ -157,10 +157,10 @@ export const BombGameView: React.FC = () => {
           {exploded && (
             <button
               id="reset-bomb-btn"
-              onClick={handleNextCategory}
-              className="py-3 px-6 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-2xl border border-slate-700 transition active:scale-95 cursor-pointer"
+              onClick={handleStartBomb}
+              className="py-3 px-6 bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-500 hover:to-orange-400 text-white font-extrabold rounded-2xl shadow-lg transition active:scale-95 cursor-pointer"
             >
-              <span>შემდეგი კატეგორია</span>
+              <span>🔄 თავიდან იგივე თემაზე</span>
             </button>
           )}
         </div>

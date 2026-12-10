@@ -58,7 +58,8 @@ export const ChameleonGameView: React.FC = () => {
         playAlert();
       }
     }
-  }, [gamePhase, wasChameleonCaught, playWin, playAlert, chameleonTopic?.topicName, chameleonWord, syncLiveState]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gamePhase, votedPlayerId]);
 
   const toggleGridWord = (word: string) => {
     setEliminatedWords((prev) =>

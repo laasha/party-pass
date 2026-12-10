@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Users, UserPlus, Trash2, UserCheck, Sparkles, Plus, Edit2, Check, X, RotateCcw, Shuffle, Scroll } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
+import { useI18nStore } from '../store/useI18nStore';
 import { TeamManager } from './TeamManager';
 import { HouseRulesModal } from './HouseRulesModal';
 
@@ -17,6 +18,7 @@ export const PlayerManager: React.FC = () => {
     shufflePlayers,
     config
   } = useGameStore();
+  const { t } = useI18nStore();
 
   const [nameInput, setNameInput] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -70,7 +72,7 @@ export const PlayerManager: React.FC = () => {
           className="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm"
         >
           <Scroll className="w-3.5 h-3.5 text-amber-400" />
-          <span>📜 სახლის წესები (House Rules)</span>
+          <span>{t.ui.houseRulesBtn}</span>
         </button>
       </div>
 
@@ -89,18 +91,18 @@ export const PlayerManager: React.FC = () => {
           </div>
           <div>
             <h3 className="font-extrabold text-base flex items-center gap-2 text-white">
-              <span>მოთამაშეები ({players.length})</span>
+              <span>{t.ui.playersTitle} ({players.length})</span>
               {players.length >= minRequired ? (
                 <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full font-bold">
-                  მზად ხართ! ✨
+                  {t.ui.readyBadge}
                 </span>
               ) : (
                 <span className="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full font-bold">
-                  საჭიროა მინიმუმ {minRequired}
+                  {t.ui.minRequiredBadge} {minRequired}
                 </span>
               )}
             </h3>
-            <p className="text-xs text-slate-400">დაამატეთ 2-იდან 30-მდე მეგობარი ერთად სათამაშოდ</p>
+            <p className="text-xs text-slate-400">{t.ui.addPlayersSub.replace('{min}', String(minRequired))}</p>
           </div>
         </div>
 
@@ -112,10 +114,10 @@ export const PlayerManager: React.FC = () => {
               type="button"
               onClick={shufflePlayers}
               className="px-2.5 py-1.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/40 text-purple-300 border border-purple-500/30 hover:border-purple-500/60 transition text-xs font-bold flex items-center gap-1 active:scale-95 cursor-pointer"
-              title="რიგითობის არევა"
+              title={t.ui.shuffleBtn}
             >
               <Shuffle className="w-3.5 h-3.5 text-purple-400" />
-              <span>აურიე</span>
+              <span>{t.ui.shuffleBtn}</span>
             </button>
           )}
 
@@ -125,10 +127,10 @@ export const PlayerManager: React.FC = () => {
               type="button"
               onClick={clearAllPlayers}
               className="px-2.5 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 transition text-xs font-bold flex items-center gap-1 cursor-pointer"
-              title="ყველა მოთამაშის წაშლა"
+              title={t.ui.clearBtn}
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>გასუფთავება</span>
+              <span>{t.ui.clearBtn}</span>
             </button>
           )}
         </div>
