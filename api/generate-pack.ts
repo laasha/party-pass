@@ -20,10 +20,13 @@ export default async function handler(req: any, res: any) {
 
     const prompt = `Generate 16 fun, creative party-game words or short phrases in Georgian (or matching the prompt language) for the theme: "${theme}". Return ONLY a valid JSON array of 16 strings, no markdown or extra text.`;
     const upstream = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-goog-api-key': apiKey
+        },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }]
         })
