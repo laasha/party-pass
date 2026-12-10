@@ -2,19 +2,30 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, Home, Clock, BarChart3, Trophy } from 'lucide-react';
 import { MOST_LIKELY_TO_PROMPTS, MostLikelyToPrompt } from '../data/mostLikelyToPrompts';
+import { EN_MOST_LIKELY_TO_PROMPTS } from '../data/englishDecks';
 import { useGameStore } from '../store/useGameStore';
+import { useI18nStore } from '../store/useI18nStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
+import { FastStartPresets } from './FastStartPresets';
 import { triggerConfetti } from '../utils/confetti';
 import { buildSmartDeck, markDeckItemSeen, recordCategorySignal } from '../utils/smartDeck';
 
 export const MostLikelyToView: React.FC = () => {
   const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
+  const { lang, t } = useI18nStore();
   const { playFlip, playTick, playGong, playWin, vibrate } = useSoundEffects();
-  const [deck] = useState<MostLikelyToPrompt[]>(() =>
-    buildSmartDeck('most_likely_to', MOST_LIKELY_TO_PROMPTS, (p) => p.id, (p) => p.category)
-  );
+  const [deck, setDeck] = useState<MostLikelyToPrompt[]>(() => {
+    const source = lang === 'ka' ? MOST_LIKELY_TO_PROMPTS : EN_MOST_LIKELY_TO_PROMPTS;
+    return buildSmartDeck(`most_likely_to_${lang}`, source, (p) => p.id, (p) => p.category);
+  });
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const source = lang === 'ka' ? MOST_LIKELY_TO_PROMPTS : EN_MOST_LIKELY_TO_PROMPTS;
+    setDeck(buildSmartDeck(`most_likely_to_${lang}`, source, (p) => p.id, (p) => p.category));
+    setCurrentIndex(0);
+  }, [lang]);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [votes, setVotes] = useState<Record<string, number>>({});
   const [showResults, setShowResults] = useState(false);
@@ -141,8 +152,10 @@ export const MostLikelyToView: React.FC = () => {
           </motion.div>
         </AnimatePresence>
 
-        {/* Live Group Voting Panel */}
-        {players.length > 0 && (
+        {/* Live Group Voting Panel or Quick Presets */}
+        {players.length === 0 ? (
+          <FastStartPresets />
+        ) : (
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 text-left space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold text-amber-300 flex items-center gap-1.5">

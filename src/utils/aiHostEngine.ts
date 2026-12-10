@@ -90,6 +90,7 @@ class AIHostEngine {
   private isMuted: boolean = false;
   private cachedVoices: SpeechSynthesisVoice[] = [];
   private activeAudio: HTMLAudioElement | null = null;
+  private ttsCache: Map<string, string> = new Map();
 
   constructor() {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -134,35 +135,35 @@ class AIHostEngine {
     const cleanText = stripEmojis(text);
     if (!cleanText) return;
 
-    // 1. Optional ElevenLabs Neural TTS if configured
-    const elevenKey = import.meta.env.VITE_ELEVENLABS_API_KEY as string | undefined;
-    if (elevenKey) {
-      try {
-        const voiceId = (import.meta.env.VITE_ELEVENLABS_VOICE_ID as string) || 'EXAVITQu4vr4xnSDxMaL';
-        const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
-          method: 'POST',
-          headers: {
-            'xi-api-key': elevenKey,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            text: cleanText,
-            model_id: 'eleven_multilingual_v2',
-            voice_settings: { stability: 0.45, similarity_boost: 0.75 }
-          })
-        });
-        if (res.ok) {
-          const blob = await res.blob();
-          const url = URL.createObjectURL(blob);
-          if (this.activeAudio) this.activeAudio.pause();
-          const audio = new Audio(url);
-          this.activeAudio = audio;
-          await audio.play();
-          return;
-        }
-      } catch {
-        // Fall through to browser neural voices / chime
+    // 1. Try secure serverless TTS (/api/tts) with in-memory URL cache
+    try {
+      const cacheKey = `${lang}:${cleanText}`;
+      const cachedUrl = this.ttsCache.get(cacheKey);
+      if (cachedUrl) {
+        if (this.activeAudio) this.activeAudio.pause();
+        const audio = new Audio(cachedUrl);
+        this.activeAudio = audio;
+        await audio.play();
+        return;
       }
+
+      const res = await fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: cleanText, lang })
+      });
+      if (res.status === 200) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        this.ttsCache.set(cacheKey, url);
+        if (this.activeAudio) this.activeAudio.pause();
+        const audio = new Audio(url);
+        this.activeAudio = audio;
+        await audio.play();
+        return;
+      }
+    } catch {
+      // Fall through to browser neural voices / chime
     }
 
     // 2. Browser Neural / Natural Voice (only speak if a real matching voice exists)

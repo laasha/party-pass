@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, Home, Sparkles, ThumbsUp, Wine, UserCheck } from 'lucide-react';
 import { TOAST_PROMPTS, TOAST_CATEGORIES, ToastPrompt, ToastCategory } from '../data/toastPrompts';
+import { EN_TOAST_PROMPTS } from '../data/englishDecks';
 import { useGameStore } from '../store/useGameStore';
+import { useI18nStore } from '../store/useI18nStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { TimerControl } from './TimerControl';
 import { GameIcon } from './GameIcons';
@@ -12,6 +14,7 @@ import { buildSmartDeck, markDeckItemSeen } from '../utils/smartDeck';
 
 export const ToastMasterView: React.FC = () => {
   const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
+  const { lang } = useI18nStore();
   const { playWin, playFlip, vibrate } = useSoundEffects();
 
   const [selectedCategory, setSelectedCategory] = useState<ToastCategory | 'ALL'>('ALL');
@@ -22,15 +25,16 @@ export const ToastMasterView: React.FC = () => {
   const [applauseCount, setApplauseCount] = useState(0);
 
   useEffect(() => {
-    const raw = TOAST_PROMPTS.filter((p) => selectedCategory === 'ALL' || p.category === selectedCategory);
+    const base = lang === 'ka' ? TOAST_PROMPTS : EN_TOAST_PROMPTS;
+    const raw = base.filter((p) => selectedCategory === 'ALL' || p.category === selectedCategory);
     if (isSupraOrder) {
       setQueue(raw);
     } else {
-      setQueue(buildSmartDeck('toast_master', raw, (t) => t.id, (t) => t.category));
+      setQueue(buildSmartDeck(`toast_master_${lang}`, raw, (t) => t.id, (t) => t.category));
     }
     setCurrentIndex(0);
     setApplauseCount(0);
-  }, [selectedCategory, isSupraOrder]);
+  }, [selectedCategory, isSupraOrder, lang]);
 
   const currentItem = queue[currentIndex % (queue.length || 1)] || TOAST_PROMPTS[0];
 

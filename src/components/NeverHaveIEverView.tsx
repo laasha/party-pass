@@ -2,14 +2,18 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Flame, ArrowRight, RotateCcw, Home, Sparkles, GlassWater } from 'lucide-react';
 import { NEVER_HAVE_I_EVER_PROMPTS, NeverHaveIEverPrompt } from '../data/neverHaveIEverPrompts';
+import { EN_NEVER_HAVE_I_EVER_PROMPTS } from '../data/englishDecks';
 import { useGameStore } from '../store/useGameStore';
+import { useI18nStore } from '../store/useI18nStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
+import { FastStartPresets } from './FastStartPresets';
 import { buildSmartDeck, markDeckItemSeen, recordCategorySignal } from '../utils/smartDeck';
 
 export const NeverHaveIEverView: React.FC = () => {
   const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
+  const { lang } = useI18nStore();
   const { playFlip, vibrate } = useSoundEffects();
   const [selectedCategory, setSelectedCategory] = useState<'ALL' | 'PARTY' | 'MILD' | 'SPICY'>('ALL');
   const [promptsQueue, setPromptsQueue] = useState<NeverHaveIEverPrompt[]>([]);
@@ -20,13 +24,14 @@ export const NeverHaveIEverView: React.FC = () => {
   const { familySafeMode } = useSettingsStore();
 
   React.useEffect(() => {
-    const raw = NEVER_HAVE_I_EVER_PROMPTS.filter((p) => {
+    const base = lang === 'ka' ? NEVER_HAVE_I_EVER_PROMPTS : EN_NEVER_HAVE_I_EVER_PROMPTS;
+    const raw = base.filter((p) => {
       if (familySafeMode && p.category === 'SPICY') return false;
       return selectedCategory === 'ALL' ? true : p.category === selectedCategory;
     });
-    setPromptsQueue(buildSmartDeck('nhie', raw, (p) => p.id, (p) => p.category));
+    setPromptsQueue(buildSmartDeck(`nhie_${lang}`, raw, (p) => p.id, (p) => p.category));
     setCurrentIndex(0);
-  }, [selectedCategory, familySafeMode]);
+  }, [selectedCategory, familySafeMode, lang]);
 
   const currentPrompt: NeverHaveIEverPrompt = promptsQueue[currentIndex % (promptsQueue.length || 1)] || NEVER_HAVE_I_EVER_PROMPTS[0];
 
@@ -136,8 +141,12 @@ export const NeverHaveIEverView: React.FC = () => {
           </motion.div>
         </AnimatePresence>
 
-        {/* Player Drink Counter */}
-        {players.length > 0 && (
+        {/* Player Drink Counter or Quick Presets */}
+        {players.length === 0 ? (
+          <div className="mt-4">
+            <FastStartPresets />
+          </div>
+        ) : (
           <div className="mt-4 bg-slate-900 border border-slate-800 rounded-2xl p-3">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">

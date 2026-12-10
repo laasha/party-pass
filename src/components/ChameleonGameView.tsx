@@ -26,6 +26,10 @@ export const ChameleonGameView: React.FC = () => {
     startVoting,
     addScore,
     syncLiveState,
+    remoteVotes,
+    clearRemoteVotes,
+    submitRemoteVote,
+    joinedRoomCode,
     resetToCatalog,
     restartSameGame
   } = useGameStore();
@@ -48,6 +52,7 @@ export const ChameleonGameView: React.FC = () => {
       setChameleonCounterGuess(null);
       syncLiveState({ phase: 'DISCUSSION', topic: chameleonTopic?.topicName });
     } else if (gamePhase === 'VOTING') {
+      clearRemoteVotes();
       syncLiveState({ phase: 'VOTING' });
     } else if (gamePhase === 'GAME_OVER') {
       syncLiveState({ phase: 'GAME_OVER', chameleonWord, wasChameleonCaught });
@@ -266,11 +271,25 @@ export const ChameleonGameView: React.FC = () => {
           {players.map((p) => (
             <button
               key={p.id}
-              onClick={() => castVote(p.id)}
+              onClick={() => {
+                if (joinedRoomCode) {
+                  submitRemoteVote(p.id);
+                  playCorrect();
+                } else {
+                  castVote(p.id);
+                }
+              }}
               className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 flex items-center justify-between text-left transition active:scale-95 cursor-pointer"
             >
               <span className="font-bold text-sm text-white">{p.name}</span>
-              <Check className="w-5 h-5 text-emerald-400 opacity-0 group-hover:opacity-100" />
+              <div className="flex items-center gap-2">
+                {(remoteVotes[p.id] || 0) > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-600/30 border border-emerald-500/50 text-emerald-200 text-xs font-black">
+                    +{remoteVotes[p.id]}
+                  </span>
+                )}
+                <Check className="w-5 h-5 text-emerald-400 opacity-0 group-hover:opacity-100" />
+              </div>
             </button>
           ))}
         </div>

@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Eye, EyeOff, ArrowRight, Home, ShieldAlert, CheckCircle2, XCircle, Trophy } from 'lucide-react';
 import { SECRET_MISSIONS, SecretMission } from '../data/secretMissions';
+import { EN_SECRET_MISSIONS } from '../data/englishDecks';
 import { useGameStore } from '../store/useGameStore';
+import { useI18nStore } from '../store/useI18nStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { PlayerManager } from './PlayerManager';
 import { GameIcon } from './GameIcons';
@@ -11,10 +13,17 @@ import { buildSmartDeck, markDeckItemSeen, personalizePrompt, recordCategorySign
 
 export const SecretMissionView: React.FC = () => {
   const { resetToCatalog, players, addScore, syncLiveState } = useGameStore();
+  const { lang } = useI18nStore();
   const { playFlip, playCorrect, playWrong, vibrate } = useSoundEffects();
-  const [deck] = useState<SecretMission[]>(() =>
-    buildSmartDeck('secret_mission', SECRET_MISSIONS, (m) => m.id, (m) => m.difficulty)
-  );
+  const [deck, setDeck] = useState<SecretMission[]>(() => {
+    const source = lang === 'ka' ? SECRET_MISSIONS : EN_SECRET_MISSIONS;
+    return buildSmartDeck(`secret_mission_${lang}`, source, (m) => m.id, (m) => m.difficulty);
+  });
+
+  React.useEffect(() => {
+    const source = lang === 'ka' ? SECRET_MISSIONS : EN_SECRET_MISSIONS;
+    setDeck(buildSmartDeck(`secret_mission_${lang}`, source, (m) => m.id, (m) => m.difficulty));
+  }, [lang]);
   const [activePlayerIdx, setActivePlayerIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [missionStatus, setMissionStatus] = useState<Record<string, 'ACTIVE' | 'COMPLETED' | 'BUSTED'>>({});

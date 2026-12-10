@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Check, X, Home, Flame, UserCheck } from 'lucide-react';
 import { CHARADES_PROMPTS, CharadesPrompt } from '../data/charadesPrompts';
+import { EN_CHARADES_PROMPTS } from '../data/englishDecks';
 import { useGameStore } from '../store/useGameStore';
+import { useI18nStore } from '../store/useI18nStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { TimerControl } from './TimerControl';
 import { GameIcon } from './GameIcons';
@@ -19,6 +21,7 @@ const TWIST_MODIFIERS = [
 
 export const CharadesGameView: React.FC = () => {
   const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
+  const { lang } = useI18nStore();
   const { playWin, playCorrect, playWrong, vibrate } = useSoundEffects();
 
   const [queue, setQueue] = useState<CharadesPrompt[]>([]);
@@ -28,8 +31,10 @@ export const CharadesGameView: React.FC = () => {
   const [playerIdx, setPlayerIdx] = useState(0);
 
   useEffect(() => {
-    setQueue(buildSmartDeck('charades', CHARADES_PROMPTS, (c) => c.id, (c) => c.category));
-  }, []);
+    const source = lang === 'ka' ? CHARADES_PROMPTS : EN_CHARADES_PROMPTS;
+    setQueue(buildSmartDeck(`charades_${lang}`, source, (c) => c.id, (c) => c.category));
+    setCurrentIndex(0);
+  }, [lang]);
 
   const currentItem = queue[currentIndex % (queue.length || 1)] || CHARADES_PROMPTS[0];
 

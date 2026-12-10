@@ -8,6 +8,13 @@ import { useSettingsStore } from './useSettingsStore';
 import { sendSyncEvent } from '../utils/multiphoneSync';
 import { peerRoom } from '../utils/peerSync';
 import { buildSmartDeck, markDeckItemSeen } from '../utils/smartDeck';
+import { useI18nStore } from './useI18nStore';
+import {
+  EN_IMPOSTER_LOCATIONS,
+  EN_ALIAS_WORDS,
+  EN_CHAMELEON_TOPICS,
+  EN_TRUTH_OR_DARE_PROMPTS
+} from '../data/englishDecks';
 
 const AVATAR_COLORS = [
   '#EF4444', '#F97316', '#F59E0B', '#10B981', '#06B6D4',
@@ -66,6 +73,10 @@ interface GameState {
   liveReactions: LiveReaction[];
   liveBroadcastPayload: any | null;
   roomCode: string;
+  remoteVotes: Record<string, number>;
+  receiveRemoteVote: (targetPlayerId: string) => void;
+  clearRemoteVotes: () => void;
+  submitRemoteVote: (targetPlayerId: string, voterName?: string) => void;
   syncLiveState: (payload: any) => void;
   addScore: (playerId: string, points: number) => void;
   sendLiveReaction: (emoji: string, senderName?: string) => void;
@@ -181,6 +192,28 @@ export const useGameStore = create<GameState>((set, get) => ({
   liveReactions: [],
   liveBroadcastPayload: null,
   roomCode: `SUFRA-${Math.floor(100 + Math.random() * 900)}`,
+  remoteVotes: {},
+
+  receiveRemoteVote: (targetPlayerId: string) => {
+    set((state) => ({
+      remoteVotes: {
+        ...state.remoteVotes,
+        [targetPlayerId]: (state.remoteVotes[targetPlayerId] || 0) + 1
+      }
+    }));
+  },
+
+  clearRemoteVotes: () => {
+    set({ remoteVotes: {} });
+  },
+
+  submitRemoteVote: (targetPlayerId: string, voterName?: string) => {
+    peerRoom.sendToHost({
+      type: 'VOTE_CAST',
+      playerName: voterName,
+      payload: { targetPlayerId }
+    });
+  },
 
   syncLiveState: (payload: any) => {
     const { config } = get();
@@ -431,11 +464,12 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     // Get custom packs if enabled
     const customPacks = useSettingsStore.getState().customPacks || [];
+    const isEnglish = useI18nStore.getState().lang !== 'ka';
 
     // Initialize Game Logic based on type
     if (config.gameType === 'IMPOSTER') {
       // Build location list with default + custom pack locations
-      let allLocations = [...DEFAULT_LOCATIONS];
+      let allLocations = isEnglish ? [...EN_IMPOSTER_LOCATIONS] : [...DEFAULT_LOCATIONS];
       
       customPacks
         .filter(p => p.gameType === 'IMPOSTER' && p.locations)
@@ -520,7 +554,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       peerRoom.broadcastToPlayers({ type: 'GAME_STARTED', gameType: 'IMPOSTER', payload: newState });
     } else if (config.gameType === 'ALIAS') {
       // Build word list with default + custom packs
-      let allWords = [...ALIAS_WORDS];
+      let allWords = isEnglish ? [...EN_ALIAS_WORDS] : [...ALIAS_WORDS];
 
       customPacks
         .filter(p => p.gameType === 'ALIAS')
@@ -554,7 +588,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       });
     } else if (config.gameType === 'CHAMELEON') {
       // Combine topics with custom packs
-      let allTopics = [...CHAMELEON_TOPICS];
+      let allTopics = isEnglish ? [...EN_CHAMELEON_TOPICS] : [...CHAMELEON_TOPICS];
 
       customPacks
         .filter(p => p.gameType === 'CHAMELEON' && p.words.length >= 16)
@@ -575,8 +609,9 @@ export const useGameStore = create<GameState>((set, get) => ({
         newUsedHistory = [];
       }
 
-      const topic = availableTopics[Math.floor(Math.random() * availableTopics.length)] || CHAMELEON_TOPICS[0];
+      const topic = availableTopics[Math.floor(Math.random() * availableTopics.length)] || (isEnglish ? EN_CHAMELEON_TOPICS[0] : CHAMELEON_TOPICS[0]);
       newUsedHistory.push(topic.id);
+      try { localStorage.setItem('sufra_seen_chameleon_v1', JSON.stringify(newUsedHistory)); } catch {}
 
       const targetWord = topic.grid[Math.floor(Math.random() * topic.grid.length)];
       const chameleonIdx = Math.floor(Math.random() * players.length);
@@ -668,7 +703,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     const { usedPromptIds } = get();
     const customPacks = useSettingsStore.getState().customPacks || [];
 
-    let allPrompts = [...TRUTH_OR_DARE_PROMPTS];
+    const isEnglish = useI18nStore.getState().lang !== 'ka';
+    let allPrompts = isEnglish ? [...EN_TRUTH_OR_DARE_PROMPTS] : [...TRUTH_OR_DARE_PROMPTS];
 
     // Add custom prompts if available
     customPacks
@@ -698,6 +734,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     const randomPrompt = unusedPrompts[Math.floor(Math.random() * unusedPrompts.length)] || typedPrompts[0];
     if (randomPrompt) {
       newUsedHistory.push(randomPrompt.id);
+      try { localStorage.setItem('sufra_seen_tod_v1', JSON.stringify(newUsedHistory)); } catch {}
     }
 
     set({

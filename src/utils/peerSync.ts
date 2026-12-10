@@ -25,7 +25,11 @@ class PeerRoomManager {
   private heartbeatInterval: ReturnType<typeof setInterval> | null = null;
 
   // Initialize Host Node
-  public initHost(roomCode: string, onPlayerJoined: (playerName: string) => void) {
+  public initHost(
+    roomCode: string,
+    onPlayerJoined: (playerName: string) => void,
+    onClientMessage?: (msg: PeerSyncMessage) => void
+  ) {
     this.cleanup();
     const peerId = `sufra-host-${roomCode.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
 
@@ -47,6 +51,8 @@ class PeerRoomManager {
             conn.send({ type: 'PONG' });
           } else if (msg.type === 'JOIN' && msg.playerName) {
             onPlayerJoined(msg.playerName);
+          } else if (onClientMessage) {
+            onClientMessage(msg);
           }
         });
 
@@ -77,6 +83,15 @@ class PeerRoomManager {
         conn.send(msg);
       }
     });
+  }
+
+  // Send a message (e.g. VOTE_CAST, LIVE_REACTION) from Joiner phone to Host
+  public sendToHost(msg: PeerSyncMessage): boolean {
+    if (this.hostConn && this.hostConn.open) {
+      this.hostConn.send(msg);
+      return true;
+    }
+    return false;
   }
 
   // Joiner connects to Host

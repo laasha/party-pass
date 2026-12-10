@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Home, Flame, ArrowRight } from 'lucide-react';
 import { BOMB_CATEGORIES, BombCategory } from '../data/bombCategories';
+import { EN_BOMB_CATEGORIES } from '../data/englishDecks';
 import { useGameStore } from '../store/useGameStore';
+import { useI18nStore } from '../store/useI18nStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
 import { buildSmartDeck, markDeckItemSeen } from '../utils/smartDeck';
@@ -18,11 +20,19 @@ const BOMB_MODIFIERS = [
 
 export const BombGameView: React.FC = () => {
   const { syncLiveState, resetToCatalog } = useGameStore();
+  const { lang } = useI18nStore();
   const { playTick, playWrong, vibrate } = useSoundEffects();
-  const [deck] = useState<BombCategory[]>(() =>
-    buildSmartDeck('bomb', BOMB_CATEGORIES, (c) => c.id)
-  );
+  const [deck, setDeck] = useState<BombCategory[]>(() => {
+    const source = lang === 'ka' ? BOMB_CATEGORIES : EN_BOMB_CATEGORIES;
+    return buildSmartDeck(`bomb_${lang}`, source, (c) => c.id);
+  });
   const [currentCategoryIdx, setCurrentCategoryIdx] = useState(0);
+
+  useEffect(() => {
+    const source = lang === 'ka' ? BOMB_CATEGORIES : EN_BOMB_CATEGORIES;
+    setDeck(buildSmartDeck(`bomb_${lang}`, source, (c) => c.id));
+    setCurrentCategoryIdx(0);
+  }, [lang]);
   const [isPlaying, setIsPlaying] = useState(false);
   const [exploded, setExploded] = useState(false);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);

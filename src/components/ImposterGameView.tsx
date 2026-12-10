@@ -65,6 +65,10 @@ export const ImposterGameView: React.FC = () => {
     castVote,
     addScore,
     syncLiveState,
+    remoteVotes,
+    clearRemoteVotes,
+    submitRemoteVote,
+    joinedRoomCode,
     resetToCatalog,
     restartSameGame
   } = useGameStore();
@@ -89,6 +93,7 @@ export const ImposterGameView: React.FC = () => {
     } else if (gamePhase === 'VOTING') {
       setVoteTally({});
       setVoterIdx(0);
+      clearRemoteVotes();
       syncLiveState({ phase: 'VOTING' });
     } else if (gamePhase === 'GAME_OVER') {
       const votedPlayer = players.find((p) => p.id === votedPlayerId);
@@ -113,6 +118,11 @@ export const ImposterGameView: React.FC = () => {
   ];
 
   const handleVoteSelect = (playerId: string) => {
+    if (joinedRoomCode) {
+      submitRemoteVote(playerId);
+      playCorrect();
+      return;
+    }
     if (ballotMode === 'GROUP') {
       castVote(playerId);
       return;
@@ -430,7 +440,14 @@ export const ImposterGameView: React.FC = () => {
                   {p.name}
                 </span>
               </div>
-              <Check className="w-5 h-5 text-slate-600 group-hover:text-red-400" />
+              <div className="flex items-center gap-2">
+                {(remoteVotes[p.id] || 0) > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-red-600/30 border border-red-500/50 text-red-200 text-xs font-black">
+                    +{remoteVotes[p.id]}
+                  </span>
+                )}
+                <Check className="w-5 h-5 text-slate-600 group-hover:text-red-400" />
+              </div>
             </button>
           ))}
         </div>

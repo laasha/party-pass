@@ -42,9 +42,19 @@ export const MultiPhoneRoomModal: React.FC<MultiPhoneRoomModalProps> = ({ isOpen
         setActiveTab('JOIN');
         setJoinCodeInput(code.toUpperCase());
       } else if (activeTab === 'HOST') {
-        peerRoom.initHost(roomCode, (joinedName) => {
-          addPlayer(joinedName);
-        });
+        peerRoom.initHost(
+          roomCode,
+          (joinedName) => {
+            addPlayer(joinedName);
+          },
+          (msg) => {
+            if (msg.type === 'VOTE_CAST' && msg.payload?.targetPlayerId) {
+              useGameStore.getState().receiveRemoteVote(msg.payload.targetPlayerId);
+            } else if (msg.type === 'LIVE_REACTION' && msg.payload?.emoji) {
+              useGameStore.getState().sendLiveReaction(msg.payload.emoji, msg.playerName);
+            }
+          }
+        );
       }
     }
   }, [isOpen, roomCode, activeTab, addPlayer]);
