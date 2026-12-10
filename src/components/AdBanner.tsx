@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Crown, X } from 'lucide-react';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { useI18nStore } from '../store/useI18nStore';
+import { ENABLE_PRO_BILLING } from '../config/features';
 
 interface AdBannerProps {
   onOpenPro: () => void;
@@ -23,8 +24,8 @@ export const AdBanner: React.FC<AdBannerProps> = ({ onOpenPro }) => {
     }
   }, [isProUser, dismissed, adsenseClient]);
 
-  // PRO users get 100% AD-FREE experience!
-  if (isProUser || dismissed) return null;
+  // Standard mode (no billing yet) or PRO users get 100% AD-FREE experience!
+  if (!ENABLE_PRO_BILLING || isProUser || dismissed) return null;
 
   return (
     <div className="w-full max-w-4xl mx-auto px-4 mb-4">

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { User, LogOut, Mail, Sparkles, X, Gift, LogIn, AlertCircle } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { ENABLE_PRO_BILLING } from '../config/features';
 import { renderGoogleButton, isGoogleAuthAvailable, triggerGooglePopup, signOutGoogle } from '../utils/googleAuth';
 
 interface UserAccountModalProps {
@@ -85,7 +86,9 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
           <div>
             <h2 className="text-xl font-black text-white">ექაუნთის მართვა 👤</h2>
             <p className="text-xs text-slate-400">
-              {googleEnabled ? 'Google ავტორიზაცია & PRO წვდომა' : 'ელ-ფოსტა & PRO წვდომა'}
+              {ENABLE_PRO_BILLING
+                ? (googleEnabled ? 'Google ავტორიზაცია & PRO წვდომა' : 'ელ-ფოსტა & PRO წვდომა')
+                : 'პროფილი და სუფრის პროგრესის შენახვა'}
             </p>
           </div>
         </div>
@@ -105,15 +108,15 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
                   </span>
                 </div>
                 <span className={`px-3 py-1 rounded-full text-xs font-black flex items-center gap-1 ${
-                  currentUser.isPro
+                  ENABLE_PRO_BILLING && currentUser.isPro
                     ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20'
-                    : 'bg-slate-800 text-slate-400 border border-slate-700'
+                    : 'bg-slate-800 text-slate-300 border border-slate-700'
                 }`}>
-                  {currentUser.isPro ? '💎 PRO Active' : 'FREE'}
+                  {ENABLE_PRO_BILLING ? (currentUser.isPro ? '💎 PRO Active' : 'FREE') : 'STANDARD'}
                 </span>
               </div>
 
-              {currentUser.isPro && (
+              {ENABLE_PRO_BILLING && currentUser.isPro && (
                 <div className="pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 space-y-1">
                   <div className="flex justify-between">
                     <span>შენაძენის თარიღი:</span>
@@ -128,7 +131,7 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
             </div>
 
             {/* Referral Button */}
-            {onOpenReferral && (
+            {ENABLE_PRO_BILLING && onOpenReferral && (
               <button
                 onClick={() => { onClose(); onOpenReferral(); }}
                 className="w-full py-3 bg-gradient-to-r from-amber-500/20 to-purple-600/20 hover:from-amber-500/30 hover:to-purple-600/30 text-amber-300 border border-amber-500/40 font-black text-xs rounded-2xl transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
@@ -139,7 +142,7 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
             )}
 
             {/* Upgrade to PRO */}
-            {!currentUser.isPro && (
+            {ENABLE_PRO_BILLING && !currentUser.isPro && (
               <button
                 onClick={() => { onClose(); onOpenPro(); }}
                 className="w-full py-3.5 bg-gradient-to-r from-amber-400 via-orange-500 to-pink-600 text-slate-950 font-black text-xs rounded-2xl shadow-lg hover:scale-[1.02] transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer"

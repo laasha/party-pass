@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Crown, Sparkles, Check, X, ShieldCheck, Flame, Zap, CreditCard, Lock, Share2 } from 'lucide-react';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { ENABLE_PRO_BILLING } from '../config/features';
 
 interface ProUnlockModalProps {
   isOpen: boolean;
@@ -14,7 +15,7 @@ export const ProUnlockModal: React.FC<ProUnlockModalProps> = ({ isOpen, onClose 
   const [promoSuccess, setPromoSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  if (!isOpen) return null;
+  if (!ENABLE_PRO_BILLING || !isOpen) return null;
 
   const handleFlittPayment = () => {
     setLoading(true);

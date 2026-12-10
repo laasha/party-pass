@@ -2,6 +2,7 @@ import React from 'react';
 import { X, BookOpen, Sparkles, QrCode, Dices, Trophy, User, Crown, Volume2, VolumeX, Moon, Sun, Smartphone, Heart, Share2, HelpCircle } from 'lucide-react';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { useAuthStore } from '../store/useAuthStore';
+import { ENABLE_PRO_BILLING } from '../config/features';
 import { useGameStore } from '../store/useGameStore';
 import { GameType } from '../types';
 
@@ -84,7 +85,7 @@ export const UnifiedMenuModal: React.FC<UnifiedMenuModalProps> = ({
                 {currentUser ? currentUser.name : 'ექაუნთის მართვა'}
               </p>
               <p className="text-[10px] text-amber-400 font-semibold">
-                {isProUser ? '✨ PRO მომხმარებელი' : 'FREE ვერსია'}
+                {ENABLE_PRO_BILLING ? (isProUser ? '✨ PRO მომხმარებელი' : 'FREE ვერსია') : 'სტანდარტული ვერსია 🍷'}
               </p>
             </div>
           </div>
@@ -168,21 +169,23 @@ export const UnifiedMenuModal: React.FC<UnifiedMenuModalProps> = ({
 
             <button
               onClick={() => handleAction(onOpenShare)}
-              className="p-3 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center gap-2 text-xs font-bold transition cursor-pointer"
+              className={`p-3 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center gap-2 text-xs font-bold transition cursor-pointer ${!ENABLE_PRO_BILLING ? 'col-span-2 justify-center' : ''}`}
             >
               <QrCode className="w-4 h-4 text-amber-400" />
               <span>მაგიდის QR კოდი</span>
             </button>
 
-            <button
-              onClick={() => handleAction(onOpenPro)}
-              className="p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 text-amber-300 border border-amber-500/40 flex items-center gap-2 text-xs font-bold transition cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              <span>{isProUser ? 'PRO Active 💎' : 'PRO ვერსია 💎'}</span>
-            </button>
+            {ENABLE_PRO_BILLING && (
+              <button
+                onClick={() => handleAction(onOpenPro)}
+                className="p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 text-amber-300 border border-amber-500/40 flex items-center gap-2 text-xs font-bold transition cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4 text-amber-400" />
+                <span>{isProUser ? 'PRO Active 💎' : 'PRO ვერსია 💎'}</span>
+              </button>
+            )}
 
-            {onOpenReferral && (
+            {ENABLE_PRO_BILLING && onOpenReferral && (
               <button
                 onClick={() => handleAction(onOpenReferral)}
                 className="p-3 rounded-2xl bg-gradient-to-r from-pink-500/20 to-purple-500/20 hover:from-pink-500/30 text-pink-300 border border-pink-500/40 flex items-center gap-2 text-xs font-bold transition cursor-pointer col-span-2"

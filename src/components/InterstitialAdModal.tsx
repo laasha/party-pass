@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Crown, X, Volume2, Sparkles } from 'lucide-react';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { ENABLE_PRO_BILLING } from '../config/features';
 
 interface InterstitialAdModalProps {
   isOpen: boolean;
@@ -32,8 +33,8 @@ export const InterstitialAdModal: React.FC<InterstitialAdModalProps> = ({
     return () => clearInterval(timer);
   }, [isOpen, isProUser]);
 
-  // PRO users NEVER see interstitial ads!
-  if (!isOpen || isProUser) return null;
+  // Standard mode (no billing yet) or PRO users NEVER see interstitial ads!
+  if (!ENABLE_PRO_BILLING || !isOpen || isProUser) return null;
 
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-slate-950/95 backdrop-blur-2xl animate-fade-in">

@@ -7,6 +7,7 @@ import { GameType } from '../types';
 import { UnifiedMenuModal } from './UnifiedMenuModal';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useI18nStore } from '../store/useI18nStore';
+import { ENABLE_PRO_BILLING } from '../config/features';
 
 interface NavbarProps {
   onOpenCustomWords: () => void;
@@ -56,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="min-w-0">
               <h1 className="font-black text-base sm:text-lg tracking-wider leading-none bg-gradient-to-r from-amber-300 via-rose-300 to-purple-300 bg-clip-text text-transparent flex items-center gap-1">
                 <span>SUFRA</span>
-                {isProUser && <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-amber-400 text-slate-950 font-black">PRO</span>}
+                {ENABLE_PRO_BILLING && isProUser && <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-amber-400 text-slate-950 font-black">PRO</span>}
               </h1>
               <span className="hidden sm:flex text-[10px] text-slate-400 font-medium tracking-wider uppercase items-center gap-1 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
