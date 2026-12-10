@@ -63,6 +63,8 @@ export const ImposterGameView: React.FC = () => {
     imposterIds,
     votedPlayerId,
     castVote,
+    addScore,
+    syncLiveState,
     resetToCatalog,
     restartSameGame
   } = useGameStore();
@@ -71,12 +73,26 @@ export const ImposterGameView: React.FC = () => {
   const [imposterGuess, setImposterGuess] = useState('');
   const [guessResult, setGuessResult] = useState<'CORRECT' | 'WRONG' | null>(null);
   const [suggestedQuestion, setSuggestedQuestion] = useState<string | null>(null);
+  const [ballotMode, setBallotMode] = useState<'GROUP' | 'INDIVIDUAL'>('GROUP');
+  const [voterIdx, setVoterIdx] = useState(0);
+  const [voteTally, setVoteTally] = useState<Record<string, number>>({});
 
   const activePlayer = players[activePlayerIndex];
 
   useEffect(() => {
-    if (gamePhase === 'GAME_OVER') {
+    if (gamePhase === 'DISCUSSION') {
+      setVoteTally({});
+      setVoterIdx(0);
+      setGuessResult(null);
+      setImposterGuess('');
+      syncLiveState({ phase: 'DISCUSSION', timerDuration: config.timerDuration });
+    } else if (gamePhase === 'VOTING') {
+      setVoteTally({});
+      setVoterIdx(0);
+      syncLiveState({ phase: 'VOTING' });
+    } else if (gamePhase === 'GAME_OVER') {
       const votedPlayer = players.find((p) => p.id === votedPlayerId);
+      syncLiveState({ phase: 'GAME_OVER', votedPlayerId, location: currentLocation?.location });
       if (votedPlayer?.isImposter) {
         triggerVictoryFireworks();
         playWin();
@@ -84,7 +100,7 @@ export const ImposterGameView: React.FC = () => {
         playAlert();
       }
     }
-  }, [gamePhase, votedPlayerId, players, playWin, playAlert]);
+  }, [gamePhase, votedPlayerId, players, playWin, playAlert, config.timerDuration, currentLocation?.location, syncLiveState]);
 
   // Category filter options
   const categories = [
@@ -96,7 +112,27 @@ export const ImposterGameView: React.FC = () => {
   ];
 
   const handleVoteSelect = (playerId: string) => {
-    castVote(playerId);
+    if (ballotMode === 'GROUP') {
+      castVote(playerId);
+      return;
+    }
+    const nextTally = { ...voteTally, [playerId]: (voteTally[playerId] || 0) + 1 };
+    setVoteTally(nextTally);
+    playCorrect();
+    if (voterIdx + 1 < players.length) {
+      setVoterIdx(voterIdx + 1);
+    } else {
+      // Find player with most votes
+      let topId = playerId;
+      let topVotes = -1;
+      Object.entries(nextTally).forEach(([pid, count]) => {
+        if (count > topVotes) {
+          topVotes = count;
+          topId = pid;
+        }
+      });
+      castVote(topId);
+    }
   };
 
   const handleLocationGuessSubmit = (e: React.FormEvent) => {
@@ -107,6 +143,9 @@ export const ImposterGameView: React.FC = () => {
     if (isMatch) {
       playCorrect();
       triggerConfetti();
+      if (imposterIds[0]) {
+        addScore(imposterIds[0], 2);
+      }
     } else {
       playWrong();
     }
@@ -343,8 +382,32 @@ export const ImposterGameView: React.FC = () => {
           </span>
           <h2 className="text-2xl font-black">ვისზე მიგაქვთ ეჭვი? 🗳️</h2>
           <p className="text-xs text-slate-400 mt-1">
-            აირჩიეთ მოთამაშე, რომელსაც ჯგუფი თვლის იმპოსტერად!
+            {ballotMode === 'GROUP'
+              ? 'აირჩიეთ მოთამაშე, რომელსაც ჯგუფი თვლის იმპოსტერად!'
+              : `ფარული ხმა: ${players[voterIdx]?.name}-ის ჯერია (${voterIdx + 1}/${players.length})`}
           </p>
+
+          {/* Ballot Mode Toggle */}
+          <div className="inline-flex mt-3 p-1 bg-slate-900 border border-slate-800 rounded-xl gap-1">
+            <button
+              type="button"
+              onClick={() => { setBallotMode('GROUP'); setVoteTally({}); setVoterIdx(0); }}
+              className={`px-3 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                ballotMode === 'GROUP' ? 'bg-red-600 text-white' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              ჯგუფური არჩევა
+            </button>
+            <button
+              type="button"
+              onClick={() => { setBallotMode('INDIVIDUAL'); setVoteTally({}); setVoterIdx(0); }}
+              className={`px-3 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                ballotMode === 'INDIVIDUAL' ? 'bg-red-600 text-white' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              ფარული ხმები (1-by-1)
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">

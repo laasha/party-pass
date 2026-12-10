@@ -14,15 +14,18 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onOpenPunishme
     gamePhase,
     players,
     startGame,
-    activePlayerIndex,
     currentPrompt,
     drawTruthOrDare,
+    syncLiveState,
     resetToCatalog
   } = useGameStore();
 
   const { playFlip, playWrong, vibrate } = useSoundEffects();
   const [spinning, setSpinning] = useState(false);
   const [selectedPlayerIdx, setSelectedPlayerIdx] = useState<number>(0);
+  const [roundCount, setRoundCount] = useState(1);
+
+  const heatLevel = roundCount >= 8 ? '🔥 18+ მაქსიმალური სიცხარე' : roundCount >= 4 ? '🌶️ ცხარე რაუნდები' : '😇 გახურება';
 
   const handlePickRandomPlayer = () => {
     playFlip();
@@ -41,7 +44,9 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onOpenPunishme
 
   const handleDraw = (type: 'TRUTH' | 'DARE') => {
     playFlip();
+    setRoundCount((r) => r + 1);
     drawTruthOrDare(type);
+    syncLiveState({ phase: 'TRUTH_OR_DARE', type, player: players[selectedPlayerIdx]?.name, roundCount });
   };
 
   if (gamePhase === 'SETUP') {
@@ -87,9 +92,14 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onOpenPunishme
       
       {/* Player Selector Banner */}
       <div className="bg-slate-900 border border-slate-800 p-4 rounded-3xl shadow-xl">
-        <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest block mb-1">
-          მოთამაშის ჯერია
-        </span>
+        <div className="flex items-center justify-between mb-1">
+          <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+            მოთამაშის ჯერია • რაუნდი #{roundCount}
+          </span>
+          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-950/70 border border-rose-500/40 text-rose-300">
+            {heatLevel}
+          </span>
+        </div>
 
         <div className="flex items-center justify-center gap-3 my-1">
           <div 

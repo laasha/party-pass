@@ -1,7 +1,17 @@
 import { Peer, DataConnection } from 'peerjs';
 
 export interface PeerSyncMessage {
-  type: 'JOIN' | 'ROSTER_UPDATE' | 'GAME_STARTED' | 'GAME_RESET' | 'PING' | 'PONG';
+  type:
+    | 'JOIN'
+    | 'ROSTER_UPDATE'
+    | 'GAME_STARTED'
+    | 'GAME_RESET'
+    | 'PING'
+    | 'PONG'
+    | 'LIVE_REACTION'
+    | 'STATE_SYNC'
+    | 'VOTE_CAST'
+    | 'TIMER_SYNC';
   playerName?: string;
   players?: any[];
   gameType?: string;

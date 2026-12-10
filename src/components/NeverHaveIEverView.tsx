@@ -8,11 +8,12 @@ import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
 
 export const NeverHaveIEverView: React.FC = () => {
-  const { players, resetToCatalog } = useGameStore();
+  const { players, syncLiveState, resetToCatalog } = useGameStore();
   const { playFlip, vibrate } = useSoundEffects();
   const [selectedCategory, setSelectedCategory] = useState<'ALL' | 'PARTY' | 'MILD' | 'SPICY'>('ALL');
   const [promptsQueue, setPromptsQueue] = useState<NeverHaveIEverPrompt[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [confessedThisCard, setConfessedThisCard] = useState<string[]>([]);
 
   const { familySafeMode } = useSettingsStore();
 
@@ -35,18 +36,27 @@ export const NeverHaveIEverView: React.FC = () => {
   const handleNext = () => {
     playFlip();
     vibrate(30);
+    setConfessedThisCard([]);
     setCurrentIndex((prev) => prev + 1);
+    syncLiveState({ phase: 'NEVER_HAVE_I_EVER', index: currentIndex + 1 });
   };
 
   const handleIncrementShot = (playerId: string) => {
     playFlip();
     vibrate(20);
+    if (!confessedThisCard.includes(playerId)) {
+      setConfessedThisCard((prev) => [...prev, playerId]);
+    }
     useGameStore.setState((state) => ({
       players: state.players.map((p) =>
         p.id === playerId ? { ...p, score: (p.score || 0) + 1 } : p
       )
     }));
   };
+
+  const topSinner = players.length > 0
+    ? [...players].sort((a, b) => (b.score || 0) - (a.score || 0))[0]
+    : null;
 
   return (
     <div className="w-full max-w-md mx-auto p-4 text-white text-center flex flex-col justify-between min-h-[80vh]">
@@ -110,9 +120,16 @@ export const NeverHaveIEverView: React.FC = () => {
             </h1>
 
             {/* Bottom Rules Indicator */}
-            <div className="flex items-center gap-1.5 text-xs text-amber-300/90 font-bold bg-amber-950/40 border border-amber-800/40 px-3.5 py-2 rounded-xl">
-              <GlassWater className="w-4 h-4 text-amber-400" />
-              <span>ვისაც გაუკეთებია — დალიეთ შოტი! 🍻</span>
+            <div className="flex flex-col items-center gap-1.5">
+              <div className="flex items-center gap-1.5 text-xs text-amber-300/90 font-bold bg-amber-950/40 border border-amber-800/40 px-3.5 py-2 rounded-xl">
+                <GlassWater className="w-4 h-4 text-amber-400" />
+                <span>ვისაც გაუკეთებია — დალიეთ შოტი! 🍻</span>
+              </div>
+              {topSinner && (topSinner.score || 0) > 0 && (
+                <span className="text-[11px] font-extrabold text-pink-300">
+                  😈 ყველაზე ცოდვილი: {topSinner.name} ({topSinner.score} შოტი) • ამ კარტზე: {confessedThisCard.length}
+                </span>
+              )}
             </div>
           </motion.div>
         </AnimatePresence>

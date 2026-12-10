@@ -11,6 +11,7 @@ export interface GameThemeConfig {
   description: string;
   categoryGroup: GameCategoryGroup;
   isFeatured?: boolean;
+  isAdultPack?: boolean;
   bgGradient: string;
   heroGradient?: string;
   cardBorder: string;
@@ -154,6 +155,7 @@ export const GAME_THEMES: Record<GameType, GameThemeConfig> = {
     players: '2-12 მოთამაშე',
     description: 'უპასუხე გულახდილ კითხვებს ან შეასრულე მხიარული მოქმედებები!',
     categoryGroup: 'PARTY_DYNAMIC',
+    isAdultPack: true,
     bgGradient: 'from-pink-950/80 via-slate-950 to-purple-950',
     cardBorder: 'border-pink-500/40 hover:border-pink-400',
     glowColor: 'shadow-pink-900/40',
@@ -171,6 +173,7 @@ export const GAME_THEMES: Record<GameType, GameThemeConfig> = {
     players: '2-12 მოთამაშე',
     description: 'ვისაც ეს ქმედება გაუკეთებია — სვამს ან იღებს ჯარიმას! უპასუხეთ გულწრფელად.',
     categoryGroup: 'PARTY_DYNAMIC',
+    isAdultPack: true,
     bgGradient: 'from-purple-950/80 via-slate-950 to-pink-950',
     cardBorder: 'border-purple-500/40 hover:border-purple-400',
     glowColor: 'shadow-purple-900/40',

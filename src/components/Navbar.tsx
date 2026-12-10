@@ -6,6 +6,7 @@ import { useAuthStore } from '../store/useAuthStore';
 import { GameType } from '../types';
 import { UnifiedMenuModal } from './UnifiedMenuModal';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { useI18nStore } from '../store/useI18nStore';
 
 interface NavbarProps {
   onOpenCustomWords: () => void;
@@ -39,11 +40,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   const { currentUser } = useAuthStore();
   const { isProUser } = useSettingsStore();
   const { gamePhase, resetToCatalog, config } = useGameStore();
+  const { t } = useI18nStore();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <>
-      <header className="w-full bg-slate-900/90 backdrop-blur-md border-b border-slate-800 text-white sticky top-0 z-40 px-3 py-2.5 shadow-lg">
+      <header className="w-full bg-slate-900/90 backdrop-blur-md border-b border-slate-800 text-white sticky top-0 z-50 px-3 py-2.5 shadow-lg">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           
           {/* Left: Brand Logo */}
@@ -58,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </h1>
               <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase flex items-center gap-1 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{gamePhase === 'CATALOG' ? '📵 100% ოფლაინ მზადაა • 1 ტელეფონი' : config.gameType}</span>
+                <span>{gamePhase === 'CATALOG' ? t.offlineReady : t.games[config.gameType]?.title || config.gameType}</span>
               </span>
             </div>
           </div>
@@ -78,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 title="Smart TV Mode"
               >
                 <Tv className="w-4 h-4 text-amber-400" />
-                <span className="hidden sm:inline">TV Host</span>
+                <span className="hidden sm:inline">{t.smartTVBtn}</span>
               </button>
             )}
 
@@ -88,10 +90,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 id="nav-direct-rules-btn"
                 onClick={() => onOpenRules(config.gameType)}
                 className="px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition flex items-center gap-1.5 text-xs font-black cursor-pointer shadow-sm"
-                title="თამაშის წესები"
+                title={t.rulesBtn}
               >
                 <BookOpen className="w-4 h-4 text-amber-400" />
-                <span>წესები</span>
+                <span>{t.rulesBtn}</span>
               </button>
             )}
 
@@ -100,11 +102,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 id="nav-home-btn"
                 onClick={resetToCatalog}
-                className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1 text-xs font-semibold cursor-pointer"
-                title="მთავარზე დაბრუნება"
+                className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1 text-xs font-semibold cursor-pointer relative z-10"
+                title={t.homeBtn}
               >
                 <Home className="w-4 h-4 text-purple-400" />
-                <span className="hidden sm:inline">მთავარი</span>
+                <span className="hidden sm:inline">{t.homeBtn}</span>
               </button>
             )}
 
@@ -131,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               title="მენიუ & ინსტრუმენტები"
             >
               <Menu className="w-4.5 h-4.5 text-amber-400" />
-              <span className="text-xs">მენიუ</span>
+              <span className="text-xs">{t.menuBtn}</span>
             </button>
 
           </div>

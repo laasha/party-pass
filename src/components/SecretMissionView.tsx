@@ -1,17 +1,20 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Eye, EyeOff, ArrowRight, Home, ShieldAlert } from 'lucide-react';
+import { Eye, EyeOff, ArrowRight, Home, ShieldAlert, CheckCircle2, XCircle, Trophy } from 'lucide-react';
 import { SECRET_MISSIONS, SecretMission } from '../data/secretMissions';
 import { useGameStore } from '../store/useGameStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { PlayerManager } from './PlayerManager';
 import { GameIcon } from './GameIcons';
+import { triggerConfetti } from '../utils/confetti';
 
 export const SecretMissionView: React.FC = () => {
-  const { resetToCatalog, players } = useGameStore();
-  const { playFlip, vibrate } = useSoundEffects();
+  const { resetToCatalog, players, addScore, syncLiveState } = useGameStore();
+  const { playFlip, playCorrect, playWrong, vibrate } = useSoundEffects();
   const [activePlayerIdx, setActivePlayerIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [missionStatus, setMissionStatus] = useState<Record<string, 'ACTIVE' | 'COMPLETED' | 'BUSTED'>>({});
+  const [showTracker, setShowTracker] = useState(false);
 
   const currentPlayer = players[activePlayerIdx] || players[0];
   const mission: SecretMission = SECRET_MISSIONS[activePlayerIdx % SECRET_MISSIONS.length];
@@ -20,7 +23,22 @@ export const SecretMissionView: React.FC = () => {
     playFlip();
     vibrate(30);
     setRevealed(false);
-    setActivePlayerIdx((prev) => (prev + 1) % Math.max(players.length, 1));
+    const nextIdx = (activePlayerIdx + 1) % Math.max(players.length, 1);
+    setActivePlayerIdx(nextIdx);
+    syncLiveState({ phase: 'SECRET_MISSION', playerName: players[nextIdx]?.name });
+  };
+
+  const handleMarkStatus = (playerId: string, status: 'COMPLETED' | 'BUSTED') => {
+    if (missionStatus[playerId] === status) return;
+    setMissionStatus((prev) => ({ ...prev, [playerId]: status }));
+    if (status === 'COMPLETED') {
+      playCorrect();
+      triggerConfetti();
+      addScore(playerId, 3);
+    } else {
+      playWrong();
+    }
+    syncLiveState({ phase: 'MISSION_UPDATE', playerId, status });
   };
 
   return (
@@ -121,6 +139,55 @@ export const SecretMissionView: React.FC = () => {
           <span>შემდეგი მოთამაშე</span>
           <ArrowRight className="w-5 h-5" />
         </button>
+
+        {/* Mission Status Tracker Toggle */}
+        <button
+          type="button"
+          onClick={() => setShowTracker((s) => !s)}
+          className="w-full py-2.5 px-4 bg-indigo-950/60 hover:bg-indigo-900/60 border border-indigo-500/40 rounded-2xl text-xs font-bold text-indigo-300 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <Trophy className="w-4 h-4 text-amber-400" />
+          <span>{showTracker ? 'მისიების ტრეკერის დამალვა' : 'მისიების შედეგების დაფიქსირება (საღამოს ბოლოს)'}</span>
+        </button>
+
+        {showTracker && players.length > 0 && (
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2 text-left">
+            {players.map((p) => {
+              const st = missionStatus[p.id];
+              return (
+                <div key={p.id} className="flex items-center justify-between gap-2 bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800">
+                  <span className="text-xs font-bold text-white truncate">{p.name}</span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleMarkStatus(p.id, 'COMPLETED')}
+                      className={`px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer border ${
+                        st === 'COMPLETED'
+                          ? 'bg-emerald-600 text-white border-emerald-400'
+                          : 'bg-slate-900 text-emerald-400 border-emerald-500/30 hover:bg-emerald-950'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3 h-3" />
+                      <span>+3</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleMarkStatus(p.id, 'BUSTED')}
+                      className={`px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer border ${
+                        st === 'BUSTED'
+                          ? 'bg-red-600 text-white border-red-400'
+                          : 'bg-slate-900 text-red-400 border-red-500/30 hover:bg-red-950'
+                      }`}
+                    >
+                      <XCircle className="w-3 h-3" />
+                      <span>ჩავარდა</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         <button
           id="secret-mission-home-btn"

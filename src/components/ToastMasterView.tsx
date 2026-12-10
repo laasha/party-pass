@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, Home, Sparkles, Trophy, ThumbsUp, Heart, Flame as FlameIcon } from 'lucide-react';
+import { ArrowRight, Home, Sparkles, ThumbsUp, Wine, UserCheck } from 'lucide-react';
 import { TOAST_PROMPTS, TOAST_CATEGORIES, ToastPrompt, ToastCategory } from '../data/toastPrompts';
 import { useGameStore } from '../store/useGameStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
@@ -10,33 +10,52 @@ import { triggerVictoryFireworks } from '../utils/confetti';
 import { aiHostEngine } from '../utils/aiHostEngine';
 
 export const ToastMasterView: React.FC = () => {
-  const { players, resetToCatalog } = useGameStore();
+  const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
   const { playWin, playFlip, vibrate } = useSoundEffects();
 
   const [selectedCategory, setSelectedCategory] = useState<ToastCategory | 'ALL'>('ALL');
+  const [isSupraOrder, setIsSupraOrder] = useState(false);
+  const [speakerIdx, setSpeakerIdx] = useState(0);
   const [queue, setQueue] = useState<ToastPrompt[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [applauseCount, setApplauseCount] = useState(0);
 
   useEffect(() => {
     const raw = TOAST_PROMPTS.filter((p) => selectedCategory === 'ALL' || p.category === selectedCategory);
-    const shuffled = [...raw];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    if (isSupraOrder) {
+      setQueue(raw);
+    } else {
+      const shuffled = [...raw];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      setQueue(shuffled);
     }
-    setQueue(shuffled);
     setCurrentIndex(0);
     setApplauseCount(0);
-  }, [selectedCategory]);
+  }, [selectedCategory, isSupraOrder]);
 
   const currentItem = queue[currentIndex % (queue.length || 1)] || TOAST_PROMPTS[0];
+  const currentSpeaker = players.length > 0 ? players[speakerIdx % players.length] : null;
+
+  useEffect(() => {
+    syncLiveState({
+      phase: 'TOAST_MASTER',
+      topic: currentItem.topic,
+      speaker: currentSpeaker?.name,
+      applauseCount
+    });
+  }, [currentItem.topic, currentSpeaker?.name, applauseCount, syncLiveState]);
 
   const handleNext = () => {
     playFlip();
     vibrate(30);
     setApplauseCount(0);
     setCurrentIndex(prev => prev + 1);
+    if (players.length > 0) {
+      setSpeakerIdx(prev => (prev + 1) % players.length);
+    }
   };
 
   const handleApplause = () => {
@@ -44,6 +63,9 @@ export const ToastMasterView: React.FC = () => {
     vibrate([40, 40, 80]);
     triggerVictoryFireworks();
     setApplauseCount(prev => prev + 1);
+    if (currentSpeaker) {
+      addScore(currentSpeaker.id, 1);
+    }
   };
 
   return (
@@ -97,6 +119,29 @@ export const ToastMasterView: React.FC = () => {
               {cat.label}
             </button>
           ))}
+        </div>
+
+        {/* Supra Mode & Speaker Banner */}
+        <div className="flex flex-wrap items-center justify-between gap-2 mt-2 mb-1">
+          <button
+            type="button"
+            onClick={() => setIsSupraOrder((v) => !v)}
+            className={`px-3 py-1 rounded-xl text-[11px] font-bold border flex items-center gap-1.5 cursor-pointer transition ${
+              isSupraOrder
+                ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+            }`}
+          >
+            <Wine className="w-3.5 h-3.5" />
+            <span>{isSupraOrder ? 'ტრადიციული სუფრის რიგი 👑' : 'შემთხვევითი სადღეგრძელო 🎲'}</span>
+          </button>
+
+          {currentSpeaker && (
+            <div className="px-3 py-1 rounded-xl bg-amber-950/60 border border-amber-500/40 text-amber-200 text-[11px] font-bold flex items-center gap-1.5">
+              <UserCheck className="w-3.5 h-3.5 text-amber-400" />
+              <span>ყანწი უჭირავს: {currentSpeaker.name}</span>
+            </div>
+          )}
         </div>
       </div>
 

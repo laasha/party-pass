@@ -1,46 +1,79 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Target, ArrowRight, RotateCcw, Home, Clock } from 'lucide-react';
+import { ArrowRight, Home, Clock, BarChart3, Trophy } from 'lucide-react';
 import { MOST_LIKELY_TO_PROMPTS, MostLikelyToPrompt } from '../data/mostLikelyToPrompts';
 import { useGameStore } from '../store/useGameStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
+import { triggerConfetti } from '../utils/confetti';
 
 export const MostLikelyToView: React.FC = () => {
-  const { resetToCatalog } = useGameStore();
-  const { playFlip, playTick, playGong, vibrate } = useSoundEffects();
+  const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
+  const { playFlip, playTick, playGong, playWin, vibrate } = useSoundEffects();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [countdown, setCountdown] = useState<number | null>(null);
+  const [votes, setVotes] = useState<Record<string, number>>({});
+  const [showResults, setShowResults] = useState(false);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const clearTimers = () => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+  };
+
+  useEffect(() => () => clearTimers(), []);
 
   const currentPrompt: MostLikelyToPrompt = MOST_LIKELY_TO_PROMPTS[currentIndex % MOST_LIKELY_TO_PROMPTS.length];
 
   const handleNext = () => {
+    clearTimers();
     playFlip();
     vibrate(30);
     setCountdown(null);
+    setVotes({});
+    setShowResults(false);
     setCurrentIndex((prev) => prev + 1);
+    syncLiveState({ phase: 'MOST_LIKELY_TO', index: currentIndex + 1 });
   };
 
   const startCountdown = () => {
+    clearTimers();
     setCountdown(3);
     playTick();
 
-    const timer1 = setTimeout(() => {
-      setCountdown(2);
-      playTick();
-    }, 1000);
-
-    const timer2 = setTimeout(() => {
-      setCountdown(1);
-      playTick();
-    }, 2000);
-
-    const timer3 = setTimeout(() => {
-      setCountdown(0);
-      playGong();
-      vibrate([100, 50, 100]);
-    }, 3000);
+    timersRef.current.push(
+      setTimeout(() => { setCountdown(2); playTick(); }, 1000),
+      setTimeout(() => { setCountdown(1); playTick(); }, 2000),
+      setTimeout(() => {
+        setCountdown(0);
+        playGong();
+        vibrate([100, 50, 100]);
+      }, 3000)
+    );
   };
+
+  const handleVotePlayer = (playerId: string) => {
+    if (showResults) return;
+    playFlip();
+    vibrate(20);
+    setVotes((prev) => ({ ...prev, [playerId]: (prev[playerId] || 0) + 1 }));
+  };
+
+  const totalVotes = Object.values(votes).reduce((acc, v) => acc + v, 0);
+
+  const handleRevealResults = () => {
+    if (totalVotes === 0) return;
+    setShowResults(true);
+    playWin();
+    triggerConfetti();
+    const topEntry = Object.entries(votes).sort((a, b) => b[1] - a[1])[0];
+    if (topEntry) {
+      addScore(topEntry[0], 1);
+    }
+    syncLiveState({ phase: 'MOST_LIKELY_RESULTS', votes, prompt: currentPrompt.text });
+  };
+
+  const topPlayerId = Object.entries(votes).sort((a, b) => b[1] - a[1])[0]?.[0];
 
   return (
     <div className="w-full max-w-md mx-auto p-4 text-white text-center flex flex-col justify-between min-h-[80vh]">
@@ -54,12 +87,12 @@ export const MostLikelyToView: React.FC = () => {
           ყველაზე მეტად ვინ...? 🎯
         </h2>
         <p className="text-xs text-slate-400 mt-1">
-          წაიკითხეთ კითხვა, დაითვალეთ 3-2-1 და ერთდროულად გაიშვირეთ თითი!
+          წაიკითხეთ კითხვა, დაითვალეთ 3-2-1, ან მიეცით ხმა პირდაპირ ეკრანზე!
         </p>
       </div>
 
       {/* Card */}
-      <div className="my-auto py-6">
+      <div className="my-auto py-4 space-y-4">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentPrompt.id + currentIndex}
@@ -67,15 +100,15 @@ export const MostLikelyToView: React.FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.2 }}
-            className="w-full bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-2 border-amber-500/40 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-between min-h-[300px] shadow-2xl relative overflow-hidden"
+            className="w-full bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-2 border-amber-500/40 rounded-3xl p-6 flex flex-col items-center justify-between min-h-[240px] shadow-2xl relative overflow-hidden"
           >
             {/* Top Badge */}
             <span className="px-3.5 py-1 rounded-full text-[10px] font-black tracking-widest uppercase border bg-amber-950/60 border-amber-800 text-amber-300">
-              👉 თითის გაშვერა
+              👉 თითის გაშვერა & ხმის მიცემა
             </span>
 
             {/* Main Prompt Text */}
-            <h1 className="text-2xl sm:text-3xl font-black text-white leading-snug my-6 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-white leading-snug my-5 tracking-tight">
               "{currentPrompt.text}"
             </h1>
 
@@ -96,6 +129,63 @@ export const MostLikelyToView: React.FC = () => {
             )}
           </motion.div>
         </AnimatePresence>
+
+        {/* Live Group Voting Panel */}
+        {players.length > 0 && (
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 text-left space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold text-amber-300 flex items-center gap-1.5">
+                <BarChart3 className="w-3.5 h-3.5" />
+                <span>ხმის მიცემა ({totalVotes} ხმა)</span>
+              </span>
+              {totalVotes > 0 && !showResults && (
+                <button
+                  type="button"
+                  onClick={handleRevealResults}
+                  className="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[10px] font-black cursor-pointer hover:bg-amber-400"
+                >
+                  შედეგის ჩვენება 📊
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              {players.map((p) => {
+                const count = votes[p.id] || 0;
+                const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+                const isWinner = showResults && p.id === topPlayerId;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => handleVotePlayer(p.id)}
+                    className={`relative overflow-hidden p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                      isWinner
+                        ? 'bg-amber-950/60 border-amber-400 text-amber-200'
+                        : 'bg-slate-950 border-slate-800 hover:border-amber-500/40 text-white'
+                    }`}
+                  >
+                    {showResults && (
+                      <div
+                        className="absolute inset-y-0 left-0 bg-amber-500/20 transition-all duration-500"
+                        style={{ width: `${pct}%` }}
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center justify-between text-xs font-bold">
+                      <span className="truncate flex items-center gap-1">
+                        {isWinner && <Trophy className="w-3 h-3 text-amber-400 shrink-0" />}
+                        {p.name}
+                      </span>
+                      <span className="text-amber-400 font-mono text-[11px]">
+                        {showResults ? `${pct}%` : count > 0 ? `+${count}` : ''}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Actions */}

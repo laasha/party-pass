@@ -172,7 +172,7 @@ export const MultiPhoneRoomModal: React.FC<MultiPhoneRoomModalProps> = ({ isOpen
               <div className="flex items-center justify-between">
                 <span className="font-bold text-amber-400 flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" />
-                  შერთებული მოთამაშეები:
+                  შეერთებული მოთამაშეები:
                 </span>
                 <span className="text-[10px] font-black bg-purple-600/40 text-purple-300 px-2 py-0.5 rounded-full border border-purple-500/30">
                   {players.length || 1} მოთამაშე

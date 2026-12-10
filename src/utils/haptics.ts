@@ -21,5 +21,7 @@ export const Haptics = {
   success: hapticSuccess,
   warning: hapticWarning,
   error: hapticError,
-  explosion: hapticExplosion
+  explosion: hapticExplosion,
+  passPhone: hapticSuccess,
+  revealRole: () => triggerHaptic(40)
 };

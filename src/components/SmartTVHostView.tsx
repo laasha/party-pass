@@ -8,7 +8,7 @@ interface SmartTVHostViewProps {
 }
 
 export const SmartTVHostView: React.FC<SmartTVHostViewProps> = ({ onClose }) => {
-  const { config, players, activePlayerIndex, gamePhase, resetToCatalog } = useGameStore();
+  const { config, players, activePlayerIndex, liveBroadcastPayload } = useGameStore();
   const [roomCode] = useState(() => Math.floor(1000 + Math.random() * 9000).toString());
   const [tvTimer, setTvTimer] = useState(60);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
@@ -117,10 +117,27 @@ export const SmartTVHostView: React.FC<SmartTVHostViewProps> = ({ onClose }) => 
         <div className="col-span-7 bg-gradient-to-b from-slate-900/90 to-slate-950 border border-slate-800 rounded-3xl p-8 shadow-2xl flex flex-col items-center justify-center text-center relative overflow-hidden min-h-[440px]">
           
           {/* Active Game Icon & Name */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-purple-800 text-purple-300 text-xs font-black tracking-widest uppercase mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-purple-800 text-purple-300 text-xs font-black tracking-widest uppercase mb-4">
             <GameIcon gameType={config.gameType || 'ALIAS'} size="sm" />
             <span>{config.gameType || 'PARTY PASS'}</span>
+            {liveBroadcastPayload?.phase && (
+              <span className="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px]">
+                {liveBroadcastPayload.phase}
+              </span>
+            )}
           </div>
+
+          {liveBroadcastPayload && (liveBroadcastPayload.topic || liveBroadcastPayload.category || liveBroadcastPayload.speaker || liveBroadcastPayload.actor) && (
+            <div className="mb-4 px-4 py-2 rounded-2xl bg-slate-950/80 border border-amber-500/30 text-amber-200 text-sm font-bold max-w-md">
+              {liveBroadcastPayload.topic && <div>🎯 {liveBroadcastPayload.topic}</div>}
+              {liveBroadcastPayload.category && <div>💣 {liveBroadcastPayload.category}</div>}
+              {(liveBroadcastPayload.speaker || liveBroadcastPayload.actor) && (
+                <div className="text-xs text-purple-300 mt-0.5">
+                  🎤 {liveBroadcastPayload.speaker || liveBroadcastPayload.actor}
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Current Player Banner */}
           {currentPlayer ? (

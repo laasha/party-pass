@@ -47,7 +47,6 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
   const [activeVibe, setActiveVibe] = useState<VibeFilter>('ALL');
 
   const allGames = Object.values(GAME_THEMES);
-  const featuredGames = allGames.filter(g => g.isFeatured);
 
   const filteredGames = allGames.filter(g => {
     if (activeVibe === 'SUFRA') return g.categoryGroup === 'SUFRA_CULTURE';
@@ -56,26 +55,28 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
     return true;
   });
 
+  const featuredGames = filteredGames.filter(g => g.isFeatured);
+
   
   const categories: { key: GameCategoryGroup; title: string; subtitle: string; icon: React.ReactNode; color: string }[] = [
     {
       key: 'MYSTERY_LOGIC',
-      title: 'ლოგიკა, დეტექტივი & ეჭვი 🕵️‍♂️',
-      subtitle: 'იპოვეთ შპიონი, გამოავლინეთ ფარული აგენტი ან გამოიცანით საიდუმლო სიტყვა',
+      title: t.catMysteryTitle,
+      subtitle: t.catMysterySub,
       icon: <ShieldAlert className="w-5 h-5 text-red-400" />,
       color: 'from-red-500/20 to-slate-900/40 border-red-500/30'
     },
     {
       key: 'SUFRA_CULTURE',
-      title: 'ქართული სუფრა & ტრადიციები 🍷',
-      subtitle: 'სადღეგრძელოები, ყანწები, ჟესტები და ნამდვილი ქართული წვეულების განწყობა',
+      title: t.catSufraTitle,
+      subtitle: t.catSufraSub,
       icon: <Wine className="w-5 h-5 text-amber-400" />,
       color: 'from-amber-500/20 to-slate-900/40 border-amber-500/30'
     },
     {
       key: 'PARTY_DYNAMIC',
-      title: 'სწრაფი რაუნდები & წვეულების დინამიკა ⚡',
-      subtitle: 'ბომბის ტიკტიკი, მხიარული კითხვები და დროის ამოწურვამდე სიტყვების ახსნა',
+      title: t.catPartyTitle,
+      subtitle: t.catPartySub,
       icon: <Zap className="w-5 h-5 text-purple-400" />,
       color: 'from-purple-500/20 to-slate-900/40 border-purple-500/30'
     }
@@ -98,7 +99,7 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
-          <span>ყველა</span>
+          <span>{t.vibeAll}</span>
         </button>
 
         <button
@@ -110,7 +111,7 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
           }`}
         >
           <Wine className="w-3.5 h-3.5" />
-          <span>სუფრა 🍷</span>
+          <span>{t.vibeSufra}</span>
         </button>
 
         <button
@@ -122,7 +123,7 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
           }`}
         >
           <Zap className="w-3.5 h-3.5" />
-          <span>Chill ⚡</span>
+          <span>{t.vibeChill}</span>
         </button>
 
         <button
@@ -134,7 +135,7 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
           }`}
         >
           <Flame className="w-3.5 h-3.5" />
-          <span>18+ 🔥</span>
+          <span>{t.vibeSpicy}</span>
         </button>
       </div>
 
@@ -145,7 +146,7 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
           className="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-400 hover:to-red-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-900/30 flex items-center gap-2 transition active:scale-95 cursor-pointer animate-pulse"
         >
           <span className="text-base">🎲</span>
-          <span>წვეულების რულეტკა</span>
+          <span>{t.partyRouletteBtn}</span>
         </button>
 
         <button
@@ -153,7 +154,7 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
           className="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white font-black text-xs shadow-lg shadow-purple-900/30 flex items-center gap-2 transition active:scale-95 cursor-pointer"
         >
           <span className="text-base">🎯</span>
-          <span>ჯარიმების რულეტკა</span>
+          <span>{t.penaltyRouletteBtn}</span>
         </button>
 
         <button
@@ -161,21 +162,24 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
           className="px-4 py-3 rounded-2xl bg-slate-900/80 hover:bg-slate-800 text-pink-300 border border-pink-500/30 font-bold text-xs shadow-md transition active:scale-95 flex items-center gap-2 cursor-pointer backdrop-blur-md"
         >
           <Share2 className="w-4 h-4 text-pink-400" />
-          <span>Story-ის ბარათი 📸</span>
+          <span>{t.storyShareBtn}</span>
         </button>
       </div>
 
       {/* FEATURED HERO SPOTLIGHT SECTION */}
+      {featuredGames.length > 0 && (
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <Flame className="w-6 h-6 text-amber-400 animate-bounce" />
           <h2 className="text-xl font-black tracking-wide text-white">
-            TOP-2 FEATURED (ყველაზე პოპულარული ჰიტები) 👑
+            {t.featuredTitle}
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {featuredGames.map((g) => (
+          {featuredGames.map((g) => {
+            const gt = t.games[g.gameType];
+            return (
             <motion.div
               key={g.gameType}
               whileHover={{ scale: 1.02, y: -4 }}
@@ -203,46 +207,48 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
                         onOpenRules(g.gameType);
                       }}
                       className="px-3 py-1.5 rounded-full bg-slate-950/80 hover:bg-slate-800 text-slate-300 border border-white/20 text-xs font-bold transition flex items-center gap-1 cursor-pointer"
-                      title="წესების ნახვა"
+                      title={t.rulesBtn}
                     >
                       <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
-                      <span>წესები</span>
+                      <span>{t.rulesBtn}</span>
                     </button>
                     
                     <span className={`text-xs font-black uppercase tracking-wider px-3 py-1.5 rounded-full border ${g.badgeBg} shadow-md`}>
-                      {g.badge}
+                      {gt?.badge || g.badge}
                     </span>
                   </div>
                 </div>
 
                 <h3 className={`text-2xl font-black text-white mb-2 group-hover:${g.accentText} transition-colors tracking-wide`}>
-                  {g.georgianTitle}
+                  {gt?.title || g.georgianTitle}
                 </h3>
 
                 <p className="text-xs text-slate-300 leading-relaxed mb-6">
-                  {g.description}
+                  {gt?.description || g.description}
                 </p>
               </div>
 
               <div className="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
                 <span className="text-slate-300 font-bold flex items-center gap-1.5">
                   <Users className="w-4 h-4 text-purple-400" />
-                  {g.players}
+                  {gt?.players || g.players}
                 </span>
 
                 <div className={`px-5 py-2.5 rounded-2xl bg-gradient-to-r ${g.buttonGradient} font-black flex items-center gap-2 group-hover:translate-x-1 transition-transform text-xs shadow-lg`}>
-                  <span>თამაშის დაწყება</span>
+                  <span>{t.playBtn}</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </div>
             </motion.div>
-          ))}
+          );
+          })}
         </div>
       </section>
+      )}
 
       {/* CATEGORIZED SECTIONS */}
       {categories.map((cat) => {
-        const categoryGames = allGames.filter(g => g.categoryGroup === cat.key && !g.isFeatured);
+        const categoryGames = filteredGames.filter(g => g.categoryGroup === cat.key && !g.isFeatured);
         if (categoryGames.length === 0) return null;
 
         return (
@@ -264,7 +270,9 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
 
             {/* Category Games Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {categoryGames.map((g) => (
+              {categoryGames.map((g) => {
+                const gt = t.games[g.gameType];
+                return (
                 <motion.div
                   key={g.gameType}
                   whileHover={{ scale: 1.03, y: -2 }}
@@ -292,44 +300,48 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
                             onOpenRules(g.gameType);
                           }}
                           className="px-2 py-1 rounded-full bg-slate-950/80 hover:bg-slate-800 text-slate-400 hover:text-white border border-white/10 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
-                          title="წესების ნახვა"
+                          title={t.rulesBtn}
                         >
                           <HelpCircle className="w-3 h-3 text-purple-400" />
-                          <span>წესები</span>
+                          <span>{t.rulesBtn}</span>
                         </button>
 
                         <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${g.badgeBg}`}>
-                          {g.badge}
+                          {gt?.badge || g.badge}
                         </span>
                       </div>
                     </div>
 
                     <h4 className={`text-lg font-black text-white mb-1 group-hover:${g.accentText} transition-colors`}>
-                      {g.georgianTitle}
+                      {gt?.title || g.georgianTitle}
                     </h4>
 
                     <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                      {g.description}
+                      {gt?.description || g.description}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs">
                     <span className="text-slate-400 font-semibold flex items-center gap-1 text-[11px]">
                       <Users className="w-3.5 h-3.5 text-purple-400" />
-                      {g.players}
+                      {gt?.players || g.players}
                     </span>
 
                     <button
                       type="button"
-                      onClick={() => onOpenModeSelect(g.gameType)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenModeSelect(g.gameType);
+                      }}
                       className={`px-3 py-1.5 rounded-xl bg-gradient-to-r ${g.buttonGradient} font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform cursor-pointer text-xs shadow-md`}
                     >
-                      <span>თამაში</span>
+                      <span>{t.playShortBtn}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </motion.div>
-              ))}
+              );
+              })}
             </div>
           </section>
         );
@@ -339,10 +351,10 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
       <div className="bg-gradient-to-r from-slate-900 via-purple-950/50 to-slate-900 border border-purple-500/30 rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl backdrop-blur-xl">
         <div>
           <h4 className="font-extrabold text-lg text-white mb-1 flex items-center gap-2">
-            <span>გინდა შენი საკუთარი სიტყვებით თამაში? ✍️</span>
+            <span>{t.customWordsTitle}</span>
           </h4>
           <p className="text-xs text-slate-300 leading-relaxed">
-            შეიყვანე შენი სამეგობროს შიდა ხუმრობები ან სპეციალური სიტყვები.
+            {t.customWordsSubtitle}
           </p>
         </div>
 
@@ -352,7 +364,7 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
           className="px-6 py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-black rounded-2xl text-xs flex items-center gap-2 shadow-lg shadow-purple-900/40 transition whitespace-nowrap cursor-pointer active:scale-95"
         >
           <PlusCircle className="w-4 h-4" />
-          <span>ჩემი სიტყვები</span>
+          <span>{t.customWordsBtn}</span>
         </button>
       </div>
 

@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Play, CheckCircle2, XCircle, Clock, Award, ArrowRight, Users, Shield } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Play, CheckCircle2, XCircle, Clock, Award, ArrowRight, Flame } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { PlayerManager } from './PlayerManager';
 import { useTimer } from '../hooks/useTimer';
@@ -22,11 +22,14 @@ export const AliasGameView: React.FC = () => {
     aliasSkippedWords,
     aliasAnswer,
     endGame,
+    syncLiveState,
     resetToCatalog,
     restartSameGame
   } = useGameStore();
 
-  const { playCorrect, playWrong } = useSoundEffects();
+  const { playCorrect, playWrong, playAlert } = useSoundEffects();
+  const [streak, setStreak] = useState(0);
+  const [isLastWordMode, setIsLastWordMode] = useState(false);
 
   const activePlayer = players[activePlayerIndex];
 
@@ -46,10 +49,11 @@ export const AliasGameView: React.FC = () => {
   ];
 
   // Timer for active round — resets automatically per player/round
-  const { timeLeft, isRunning, startTimer, pauseTimer, resetTimer, resetAndStart } = useTimer({
+  const { timeLeft, resetAndStart } = useTimer({
     initialSeconds: config.timerDuration,
     onTimeUp: () => {
-      endGame();
+      playAlert();
+      setIsLastWordMode(true);
     },
     autoStart: true
   });
@@ -57,18 +61,42 @@ export const AliasGameView: React.FC = () => {
   // Whenever a new round starts or active player changes, reset and auto-start timer atomically
   useEffect(() => {
     if (gamePhase === 'PLAYING') {
+      setStreak(0);
+      setIsLastWordMode(false);
       resetAndStart(config.timerDuration);
     }
   }, [gamePhase, activePlayerIndex, config.timerDuration, resetAndStart]);
 
+  useEffect(() => {
+    if (gamePhase === 'PLAYING') {
+      syncLiveState({
+        phase: isLastWordMode ? 'LAST_WORD' : 'PLAYING',
+        playerName: activePlayer?.name,
+        score: aliasRoundScore,
+        timeLeft,
+        streak
+      });
+    }
+  }, [gamePhase, isLastWordMode, activePlayer?.name, aliasRoundScore, timeLeft, streak, syncLiveState]);
+
   const handleCorrect = () => {
     playCorrect();
+    setStreak((s) => s + 1);
     aliasAnswer(true);
+    if (isLastWordMode) {
+      setIsLastWordMode(false);
+      endGame();
+    }
   };
 
   const handleSkip = () => {
     playWrong();
+    setStreak(0);
     aliasAnswer(false);
+    if (isLastWordMode) {
+      setIsLastWordMode(false);
+      endGame();
+    }
   };
 
   // Render Setup
@@ -227,10 +255,24 @@ export const AliasGameView: React.FC = () => {
         <div className="my-auto py-8 text-center">
           <div className="bg-gradient-to-b from-amber-950/40 via-slate-900 to-slate-950 border-2 border-amber-500/40 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
             
-            {/* Round Score Counter */}
-            <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-extrabold text-xs">
-              ქულა: {aliasRoundScore}
+            {/* Round Score & Streak Counter */}
+            <div className="absolute top-4 right-4 flex items-center gap-2">
+              {streak >= 2 && (
+                <div className="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs flex items-center gap-1 animate-bounce">
+                  <Flame className="w-3.5 h-3.5 text-rose-400" />
+                  <span>{streak}x</span>
+                </div>
+              )}
+              <div className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-extrabold text-xs">
+                ქულა: {aliasRoundScore}
+              </div>
             </div>
+
+            {isLastWordMode && (
+              <div className="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-600/30 border border-rose-500 text-rose-200 text-xs font-black animate-pulse">
+                ⏳ დრო ამოიწურა! ბოლო სიტყვა (ყველას შეუძლია გამოცნობა)
+              </div>
+            )}
 
             <div className="text-xs uppercase tracking-widest text-amber-400 font-bold mb-3">
               საახსნელი სიტყვა

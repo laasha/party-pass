@@ -1,20 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Play, Check, X, RotateCcw, Home, Sparkles, Hand, Volume2, ArrowRight } from 'lucide-react';
+import { Check, X, Home, Flame, UserCheck } from 'lucide-react';
 import { CHARADES_PROMPTS, CharadesPrompt } from '../data/charadesPrompts';
 import { useGameStore } from '../store/useGameStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { TimerControl } from './TimerControl';
 import { GameIcon } from './GameIcons';
 
+const TWIST_MODIFIERS = [
+  null,
+  null,
+  '🧊 ტვისტი: მხოლოდ 1 ხელით!',
+  null,
+  '🗿 ტვისტი: გაყინული სახით (მიმიკის გარეშე)!',
+  null,
+  '⚡ ტვისტი: 2x სწრაფად!'
+];
+
 export const CharadesGameView: React.FC = () => {
-  const { players, resetToCatalog } = useGameStore();
+  const { players, addScore, syncLiveState, resetToCatalog } = useGameStore();
   const { playWin, playCorrect, playWrong, vibrate } = useSoundEffects();
 
   const [queue, setQueue] = useState<CharadesPrompt[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
-  const [timerActive, setTimerActive] = useState(false);
+  const [streak, setStreak] = useState(0);
+  const [playerIdx, setPlayerIdx] = useState(0);
 
   useEffect(() => {
     // Fisher-Yates shuffle
@@ -27,17 +37,39 @@ export const CharadesGameView: React.FC = () => {
   }, []);
 
   const currentItem = queue[currentIndex % (queue.length || 1)] || CHARADES_PROMPTS[0];
+  const currentActor = players.length > 0 ? players[playerIdx % players.length] : null;
+  const activeTwist = TWIST_MODIFIERS[currentIndex % TWIST_MODIFIERS.length];
+
+  useEffect(() => {
+    syncLiveState({
+      phase: 'CHARADES',
+      actor: currentActor?.name,
+      score,
+      streak
+    });
+  }, [currentActor?.name, score, streak, syncLiveState]);
 
   const handleCorrect = () => {
     playCorrect();
     vibrate(40);
     setScore(prev => prev + 1);
+    setStreak(prev => prev + 1);
+    if (currentActor) addScore(currentActor.id, 1);
     setCurrentIndex(prev => prev + 1);
   };
 
   const handleSkip = () => {
     playWrong();
     vibrate(20);
+    setStreak(0);
+    setCurrentIndex(prev => prev + 1);
+  };
+
+  const handleNextActor = () => {
+    if (players.length > 0) {
+      setPlayerIdx(prev => (prev + 1) % players.length);
+    }
+    setStreak(0);
     setCurrentIndex(prev => prev + 1);
   };
 
@@ -68,12 +100,40 @@ export const CharadesGameView: React.FC = () => {
       {/* Main Game Area */}
       <div className="my-auto py-6">
         <div className="bg-gradient-to-b from-amber-950/60 via-slate-900 to-slate-950 border-2 border-amber-500/50 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
-          
-          <span className="text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-4 inline-block">
-            {currentItem.hint}
-          </span>
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+            <span className="text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              {currentItem.hint}
+            </span>
+            {streak >= 2 && (
+              <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1">
+                <Flame className="w-3 h-3" /> {streak}x სტრიქი
+              </span>
+            )}
+          </div>
 
-          <h1 className="text-3xl sm:text-4xl font-black text-white leading-tight my-6 tracking-tight">
+          {currentActor && (
+            <div className="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-bold text-amber-200">
+              <UserCheck className="w-3.5 h-3.5 text-amber-400" />
+              <span>აჩვენებს: {currentActor.name}</span>
+              {players.length > 1 && (
+                <button
+                  type="button"
+                  onClick={handleNextActor}
+                  className="ml-2 text-[10px] text-purple-300 hover:text-white underline cursor-pointer"
+                >
+                  შემდეგი
+                </button>
+              )}
+            </div>
+          )}
+
+          {activeTwist && (
+            <div className="mb-3 px-3 py-1.5 rounded-xl bg-purple-950/70 border border-purple-500/40 text-purple-200 text-xs font-black animate-pulse">
+              {activeTwist}
+            </div>
+          )}
+
+          <h1 className="text-3xl sm:text-4xl font-black text-white leading-tight my-5 tracking-tight">
             {currentItem.word}
           </h1>
 

@@ -63,6 +63,9 @@ interface GameState {
   isFinalRound: boolean;
   roundMultiplier: number;
   liveReactions: LiveReaction[];
+  liveBroadcastPayload: any | null;
+  syncLiveState: (payload: any) => void;
+  addScore: (playerId: string, points: number) => void;
   sendLiveReaction: (emoji: string, senderName?: string) => void;
   clearLiveReactions: () => void;
   toggleFinalRoundMultiplier: () => void;
@@ -174,6 +177,25 @@ export const useGameStore = create<GameState>((set, get) => ({
   isFinalRound: false,
   roundMultiplier: 1,
   liveReactions: [],
+  liveBroadcastPayload: null,
+
+  syncLiveState: (payload: any) => {
+    const { config } = get();
+    set({ liveBroadcastPayload: { gameType: config.gameType, ...payload, updatedAt: Date.now() } });
+    peerRoom.broadcastToPlayers({
+      type: 'STATE_SYNC',
+      gameType: config.gameType,
+      payload
+    });
+  },
+
+  addScore: (playerId: string, points: number) => {
+    set((state) => ({
+      players: state.players.map((p) =>
+        p.id === playerId ? { ...p, score: Math.max(0, (p.score || 0) + points) } : p
+      )
+    }));
+  },
 
   sendLiveReaction: (emoji: string, senderName?: string) => {
     const reaction: LiveReaction = {

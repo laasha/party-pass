@@ -1,13 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Bomb, ArrowRight, RotateCcw, Home, Sparkles } from 'lucide-react';
+import { Home, Flame, ArrowRight } from 'lucide-react';
 import { BOMB_CATEGORIES, BombCategory } from '../data/bombCategories';
 import { useGameStore } from '../store/useGameStore';
 import { useSoundEffects } from '../hooks/useSoundEffects';
 import { GameIcon } from './GameIcons';
 
+const BOMB_MODIFIERS = [
+  null,
+  '🔄 უკუღმა წრე! (მიმართულება შეიცვალა)',
+  null,
+  '⚡ 2 სიტყვა ზედიზედ!',
+  null,
+  '🔥 ორმაგი ჯარიმა აფეთქებისას!'
+];
+
 export const BombGameView: React.FC = () => {
-  const { resetToCatalog } = useGameStore();
+  const { syncLiveState, resetToCatalog } = useGameStore();
   const { playTick, playWrong, vibrate } = useSoundEffects();
   const [currentCategoryIdx, setCurrentCategoryIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -15,6 +24,8 @@ export const BombGameView: React.FC = () => {
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
 
   const category: BombCategory = BOMB_CATEGORIES[currentCategoryIdx % BOMB_CATEGORIES.length];
+  const modifier = BOMB_MODIFIERS[currentCategoryIdx % BOMB_MODIFIERS.length];
+  const isDangerZone = isPlaying && timeLeft !== null && timeLeft <= 7;
 
   const handleStartBomb = () => {
     // Random timer between 15 and 35 seconds
@@ -22,28 +33,32 @@ export const BombGameView: React.FC = () => {
     setTimeLeft(randomDuration);
     setIsPlaying(true);
     setExploded(false);
+    syncLiveState({ phase: 'BOMB_ACTIVE', category: category.name });
   };
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval>;
     if (isPlaying && timeLeft !== null && timeLeft > 0) {
+      const tickMs = timeLeft <= 7 ? 500 : 1000;
       interval = setInterval(() => {
         setTimeLeft((prev) => {
           if (prev === null) return null;
           playTick();
+          if (prev <= 7) vibrate(25);
           if (prev <= 1) {
             setIsPlaying(false);
             setExploded(true);
             playWrong();
             vibrate([200, 100, 300]);
+            syncLiveState({ phase: 'BOMB_EXPLODED', category: category.name });
             return 0;
           }
           return prev - 1;
         });
-      }, 1000);
+      }, tickMs);
     }
     return () => clearInterval(interval);
-  }, [isPlaying, timeLeft, playTick, playWrong, vibrate]);
+  }, [isPlaying, timeLeft, playTick, playWrong, vibrate, category.name, syncLiveState]);
 
   const handleNextCategory = () => {
     setIsPlaying(false);
@@ -87,6 +102,12 @@ export const BombGameView: React.FC = () => {
                 💡 {category.ruleHint}
               </p>
             )}
+            {modifier && (
+              <div className="inline-flex items-center gap-1 text-[11px] font-black text-rose-200 bg-rose-600/30 border border-rose-500/50 px-3 py-1 rounded-xl animate-pulse">
+                <Flame className="w-3.5 h-3.5 text-rose-400" />
+                <span>{modifier}</span>
+              </div>
+            )}
           </div>
 
           {/* Bomb Visual & Status */}
@@ -107,9 +128,9 @@ export const BombGameView: React.FC = () => {
               </motion.div>
             ) : isPlaying ? (
               <div className="space-y-3">
-                <div className="text-6xl animate-bounce">💣</div>
-                <p className="text-lg font-black text-amber-400 tracking-wide animate-pulse">
-                  ბომბი წიკწიკებს... გადაეცით ტელეფონი! ⏱️
+                <div className={`text-6xl ${isDangerZone ? 'animate-ping' : 'animate-bounce'}`}>💣</div>
+                <p className={`text-lg font-black tracking-wide animate-pulse ${isDangerZone ? 'text-red-400' : 'text-amber-400'}`}>
+                  {isDangerZone ? '🔥 მალე აფეთქდება!! გადაეცი!' : 'ბომბი წიკწიკებს... გადაეცით ტელეფონი! ⏱️'}
                 </p>
               </div>
             ) : (

@@ -48,6 +48,8 @@ export interface ImposterLocation {
   icon?: string;
 }
 
+export type LocationItem = ImposterLocation;
+
 export interface AliasWord {
   id: string;
   word: string;
@@ -68,7 +70,15 @@ export interface PartyPrompt {
   id: string;
   type: 'TRUTH' | 'DARE';
   text: string;
-  category: 'FAMILY' | 'PARTY_18' | 'FRIENDS';
+  category: 'FAMILY' | 'PARTY_18' | 'FRIENDS' | 'NORMAL' | 'SPICY' | 'PARTY';
+  intensity?: 'EASY' | 'MEDIUM' | 'SPICY';
+}
+
+export interface TruthOrDarePrompt {
+  id: string;
+  type: 'TRUTH' | 'DARE';
+  text: string;
+  category: 'NORMAL' | 'SPICY' | 'PARTY' | 'FAMILY' | 'PARTY_18' | 'FRIENDS';
   intensity?: 'EASY' | 'MEDIUM' | 'SPICY';
 }
 
