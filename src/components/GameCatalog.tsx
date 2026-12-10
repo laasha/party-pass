@@ -83,7 +83,7 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
   ];
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 py-6 text-white space-y-10">
+    <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-3 sm:py-6 text-white space-y-6 sm:space-y-10">
       
       {/* Landing Hero Section */}
       <LandingHeroSection />
@@ -140,28 +140,28 @@ export const GameCatalog: React.FC<GameCatalogProps> = ({
       </div>
 
       {/* Quick Party Actions (Roulette, Punishment, Story) */}
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
         <button
           onClick={onOpenRoulette}
-          className="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-400 hover:to-red-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-900/30 flex items-center gap-2 transition active:scale-95 cursor-pointer animate-pulse"
+          className="px-3.5 py-2 sm:px-5 sm:py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-400 hover:to-red-400 text-slate-950 font-black text-[11px] sm:text-xs shadow-lg shadow-amber-900/30 flex items-center gap-1.5 sm:gap-2 transition active:scale-95 cursor-pointer"
         >
-          <span className="text-base">🎲</span>
+          <span className="text-sm sm:text-base">🎲</span>
           <span>{t.partyRouletteBtn}</span>
         </button>
 
         <button
           onClick={onOpenPunishment}
-          className="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white font-black text-xs shadow-lg shadow-purple-900/30 flex items-center gap-2 transition active:scale-95 cursor-pointer"
+          className="px-3.5 py-2 sm:px-5 sm:py-3 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white font-black text-[11px] sm:text-xs shadow-lg shadow-purple-900/30 flex items-center gap-1.5 sm:gap-2 transition active:scale-95 cursor-pointer"
         >
-          <span className="text-base">🎯</span>
+          <span className="text-sm sm:text-base">🎯</span>
           <span>{t.penaltyRouletteBtn}</span>
         </button>
 
         <button
           onClick={onOpenStory}
-          className="px-4 py-3 rounded-2xl bg-slate-900/80 hover:bg-slate-800 text-pink-300 border border-pink-500/30 font-bold text-xs shadow-md transition active:scale-95 flex items-center gap-2 cursor-pointer backdrop-blur-md"
+          className="px-3 py-2 sm:px-4 sm:py-3 rounded-2xl bg-slate-900/80 hover:bg-slate-800 text-pink-300 border border-pink-500/30 font-bold text-[11px] sm:text-xs shadow-md transition active:scale-95 flex items-center gap-1.5 sm:gap-2 cursor-pointer backdrop-blur-md"
         >
-          <Share2 className="w-4 h-4 text-pink-400" />
+          <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-pink-400" />
           <span>{t.storyShareBtn}</span>
         </button>
       </div>
